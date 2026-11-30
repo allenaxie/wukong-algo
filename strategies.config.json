@@ -19,7 +19,7 @@
       "type": "MNQ",
       "tf": "1min",
       "style": "Daily mean reversion",
-      "status": "forward-test",
+      "status": "live",
       "csv": "ibsmeanrev.csv",
       "backtest": "../trading-strategies/research/IBSMeanRev/active/active_summary.csv",
       "backtestTrades": "../trading-strategies/research/IBSMeanRev/active/trades.csv",

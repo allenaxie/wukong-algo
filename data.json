@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-27T22:00:01.911Z",
+  "generated": "2026-11-30T13:34:02.777Z",
   "portfolio": {
     "stats": {
       "trades": 12,
@@ -7,8 +7,8 @@
       "losses": 7,
       "winRate": 41.7,
       "totalPnl": 1739.94,
-      "daysLive": 14,
-      "monthsLive": 0.48,
+      "daysLive": 17,
+      "monthsLive": 0.56,
       "profitPerMonth": 1739.94,
       "avgTrade": 144.99,
       "avgWin": 589.12,
@@ -119,8 +119,8 @@
         "losses": 7,
         "winRate": 41.7,
         "totalPnl": 1739.94,
-        "daysLive": 14,
-        "monthsLive": 0.48,
+        "daysLive": 17,
+        "monthsLive": 0.56,
         "profitPerMonth": 1739.94,
         "avgTrade": 144.99,
         "avgWin": 589.12,
@@ -360,6 +360,46 @@
           "reason": "Band/VWAP trail"
         }
       ]
+    },
+    {
+      "id": "ibsmeanrev",
+      "name": "IBS Mean Reversion",
+      "type": "MNQ",
+      "tf": "1min",
+      "style": "Daily mean reversion",
+      "status": "live",
+      "pausedOn": null,
+      "description": "Daily mean reversion on Micro Nasdaq, after published research on internal bar strength (IBS). When the cash session closes in the bottom fifth of its day's range, it buys at the 4:00 PM ET close and sells at the next day's close, holding while the signal repeats. Long only, holds overnight, no stop: its losses come in sharp sell-offs, and the rebounds after them are where it earns most.",
+      "stats": {
+        "trades": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "totalPnl": 0,
+        "daysLive": 0,
+        "monthsLive": 0,
+        "profitPerMonth": 0,
+        "avgTrade": 0,
+        "avgWin": 0,
+        "avgLoss": 0,
+        "profitFactor": 0,
+        "grossProfit": 0,
+        "grossLoss": 0,
+        "maxDrawdown": 0,
+        "bestTrade": 0,
+        "worstTrade": 0,
+        "firstDate": null,
+        "lastDate": null
+      },
+      "equity": [
+        {
+          "i": 0,
+          "date": null,
+          "pnl": 0,
+          "cum": 0
+        }
+      ],
+      "trades": []
     }
   ],
   "lineup": [
@@ -477,7 +517,7 @@
       "type": "MNQ",
       "tf": "1min",
       "style": "Daily mean reversion",
-      "status": "forward-test",
+      "status": "live",
       "pausedOn": null,
       "description": "Daily mean reversion on Micro Nasdaq, after published research on internal bar strength (IBS). When the cash session closes in the bottom fifth of its day's range, it buys at the 4:00 PM ET close and sells at the next day's close, holding while the signal repeats. Long only, holds overnight, no stop: its losses come in sharp sell-offs, and the rebounds after them are where it earns most.",
       "backtest": {
