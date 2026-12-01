@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T16:00:02.826Z",
+  "generated": "2026-12-01T20:00:02.186Z",
   "portfolio": {
     "stats": {
       "trades": 13,
@@ -8,7 +8,7 @@
       "winRate": 38.5,
       "totalPnl": 1370.56,
       "daysLive": 18,
-      "monthsLive": 0.6,
+      "monthsLive": 0.61,
       "profitPerMonth": 1370.56,
       "avgTrade": 105.43,
       "avgWin": 589.12,
@@ -126,7 +126,7 @@
         "winRate": 38.5,
         "totalPnl": 1370.56,
         "daysLive": 18,
-        "monthsLive": 0.6,
+        "monthsLive": 0.61,
         "profitPerMonth": 1370.56,
         "avgTrade": 105.43,
         "avgWin": 589.12,
