@@ -1,20 +1,20 @@
 {
-  "generated": "2026-12-11T20:00:02.297Z",
+  "generated": "2026-12-11T21:00:02.132Z",
   "portfolio": {
     "stats": {
-      "trades": 18,
-      "wins": 7,
+      "trades": 19,
+      "wins": 8,
       "losses": 11,
-      "winRate": 38.9,
-      "totalPnl": 1896.16,
+      "winRate": 42.1,
+      "totalPnl": 2484.76,
       "daysLive": 28,
       "monthsLive": 0.93,
-      "profitPerMonth": 1896.16,
-      "avgTrade": 105.34,
-      "avgWin": 524.41,
+      "profitPerMonth": 2484.76,
+      "avgTrade": 130.78,
+      "avgWin": 532.43,
       "avgLoss": -161.33,
-      "profitFactor": 2.07,
-      "grossProfit": 3670.84,
+      "profitFactor": 2.4,
+      "grossProfit": 4259.44,
       "grossLoss": 1774.68,
       "maxDrawdown": 943.28,
       "bestTrade": 2013.62,
@@ -133,9 +133,15 @@
       },
       {
         "i": 18,
+        "date": "10 Dec 2026",
+        "pnl": 588.6,
+        "cum": 2429.14
+      },
+      {
+        "i": 19,
         "date": "11 Dec 2026",
         "pnl": 55.62,
-        "cum": 1896.16
+        "cum": 2484.76
       }
     ]
   },
@@ -515,25 +521,25 @@
       "pausedOn": null,
       "description": "Daily mean reversion on Micro Nasdaq, after published research on internal bar strength (IBS). When the cash session closes in the bottom fifth of its day's range, it buys at the 4:00 PM ET close and sells at the next day's close, holding while the signal repeats. Long only, holds overnight, no stop: its losses come in sharp sell-offs, and the rebounds after them are where it earns most.",
       "stats": {
-        "trades": 0,
-        "wins": 0,
+        "trades": 1,
+        "wins": 1,
         "losses": 0,
-        "winRate": 0,
-        "totalPnl": 0,
-        "daysLive": 0,
-        "monthsLive": 0,
-        "profitPerMonth": 0,
-        "avgTrade": 0,
-        "avgWin": 0,
+        "winRate": 100,
+        "totalPnl": 588.6,
+        "daysLive": 1,
+        "monthsLive": 0.04,
+        "profitPerMonth": 588.6,
+        "avgTrade": 588.6,
+        "avgWin": 588.6,
         "avgLoss": 0,
-        "profitFactor": 0,
-        "grossProfit": 0,
+        "profitFactor": null,
+        "grossProfit": 588.6,
         "grossLoss": 0,
         "maxDrawdown": 0,
-        "bestTrade": 0,
-        "worstTrade": 0,
-        "firstDate": null,
-        "lastDate": null
+        "bestTrade": 588.6,
+        "worstTrade": 588.6,
+        "firstDate": "10 Dec 2026",
+        "lastDate": "10 Dec 2026"
       },
       "equity": [
         {
@@ -541,9 +547,28 @@
           "date": null,
           "pnl": 0,
           "cum": 0
+        },
+        {
+          "i": 1,
+          "date": "10 Dec 2026",
+          "pnl": 588.6,
+          "cum": 588.6
         }
       ],
-      "trades": []
+      "trades": [
+        {
+          "tradeId": "20261210-160000-L",
+          "date": "10 Dec 2026",
+          "time": "16:00:00",
+          "side": "LONG",
+          "contracts": 1,
+          "entry": 26018,
+          "exit": 26313.25,
+          "pnlPts": 295.25,
+          "pnl": 588.6,
+          "reason": "16:00 close exit"
+        }
+      ]
     }
   ],
   "lineup": [
