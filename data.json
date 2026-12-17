@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T01:09:09.058Z",
+  "generated": "2026-12-17T01:15:54.487Z",
   "portfolio": {
     "stats": {
       "trades": 21,
@@ -9,7 +9,7 @@
       "totalPnl": 3070.48,
       "daysLive": 33,
       "monthsLive": 1.1,
-      "profitPerMonth": 2779.12,
+      "profitPerMonth": 2778.73,
       "avgTrade": 146.21,
       "avgWin": 553.23,
       "avgLoss": -159.05,
@@ -20,7 +20,9 @@
       "bestTrade": 2013.62,
       "worstTrade": -369.38,
       "firstDate": "13 Nov 2026",
-      "lastDate": "14 Dec 2026"
+      "lastDate": "14 Dec 2026",
+      "firstFillAt": 1794564000000,
+      "clockEndAt": null
     },
     "equity": [
       {
@@ -175,7 +177,7 @@
         "totalPnl": 1762.28,
         "daysLive": 33,
         "monthsLive": 1.1,
-        "profitPerMonth": 1595.05,
+        "profitPerMonth": 1594.83,
         "avgTrade": 92.75,
         "avgWin": 524.41,
         "avgLoss": -159.05,
@@ -186,7 +188,9 @@
         "bestTrade": 2013.62,
         "worstTrade": -369.38,
         "firstDate": "13 Nov 2026",
-        "lastDate": "14 Dec 2026"
+        "lastDate": "14 Dec 2026",
+        "firstFillAt": 1794564000000,
+        "clockEndAt": null
       },
       "equity": [
         {
@@ -569,7 +573,9 @@
         "bestTrade": 719.6,
         "worstTrade": 588.6,
         "firstDate": "10 Dec 2026",
-        "lastDate": "14 Dec 2026"
+        "lastDate": "14 Dec 2026",
+        "firstFillAt": 1796918400000,
+        "clockEndAt": null
       },
       "equity": [
         {

@@ -6,8 +6,10 @@
 #   (b) data.json's substantive content changed — e.g. a strategy's active-version
 #       backtest summary was updated in the sibling ../trading-strategies repo
 #       (build.js reads those at build time; they never touch data\ here).
-# data.json carries a "generated" timestamp that changes every build, so we compare
-# data.json with that line ignored — otherwise every run would push a no-op commit.
+# data.json carries a "generated" timestamp and live clock fields (daysLive, monthsLive,
+# profitPerMonth: the record runs first fill -> now) that change every build. datachanged.js
+# compares data.json to the committed copy with those ignored — otherwise every run would push
+# a no-op commit (it did, hourly, until 2026-12-16). The page re-derives the clock fields when viewed.
 $ErrorActionPreference = 'Stop'
 $repo = $PSScriptRoot
 $env:Path += ";C:\Users\Administrator\tools\bin"   # gh on PATH for git auth
@@ -79,19 +81,17 @@ foreach ($s in $config.strategies) {
 # Rebuild first so backtest-summary changes (sourced from ../trading-strategies)
 # are reflected in data.json before we decide whether to publish.
 node build.js
+if ($LASTEXITCODE -ne 0) { throw "build.js failed (exit $LASTEXITCODE); nothing published" }
 
 $csvChanged = git status --porcelain -- data           # live fills changed?
 
-# Substantive data.json change = any added/removed diff line OTHER than the
-# volatile "generated" timestamp. git's diff already normalizes line endings,
-# so this is robust to CRLF/LF churn.
-$jsonChanged = [bool](
-  git --no-pager diff --unified=0 -- data.json |
-    Where-Object { $_ -match '^[+-]' -and $_ -notmatch '^(\+\+\+|---)' -and $_ -notmatch '"generated"' }
-)
+# Substantive data.json change = anything other than the build timestamp and the live clock fields.
+# datachanged.js exits 1 when changed, 0 when not; anything else is an error.
+node datachanged.js
+$jsonChanged = switch ($LASTEXITCODE) { 0 { $false } 1 { $true } default { throw "datachanged.js failed (exit $LASTEXITCODE)" } }
 
 if (-not $csvChanged -and -not $jsonChanged) {
-  # Only the build timestamp moved — discard the churn. Still push any commits an earlier run made but
+  # Only the build timestamp / clock fields moved — discard the churn. Still push any commits an earlier run made but
   # failed to publish, so one failed push heals itself on the next run instead of waiting for new fills.
   git checkout -- data.json
   $unpushed = [int](git rev-list --count origin/main..main)

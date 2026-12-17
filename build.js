@@ -71,7 +71,11 @@ function round(n, p = 2) { const f = 10 ** p; return Math.round(n * f) / f; }
 const MS_PER_DAY = 86400000;
 const MS_PER_MONTH = 30.44 * MS_PER_DAY; // avg calendar month
 
-function computeStats(trades, now = Date.now()) {
+// endAt: where the live-record window ends. null = now (a running book: the page re-derives the clock
+// fields at view time from firstFillAt, see liveClock in index.html); a timestamp = a fixed end (a paused
+// book), emitted as clockEndAt so the page stops its clock there too.
+function computeStats(trades, endAt = null) {
+  const now = endAt === null ? Date.now() : endAt;
   // Two populations on purpose. Money stats (net P&L, equity, drawdown) run over EVERY fill the
   // account took, so the headline reconciles to the real account. Signal-quality stats (win rate,
   // profit factor, averages, trade count) run over strategy trades only — crediting the strategy
@@ -123,6 +127,11 @@ function computeStats(trades, now = Date.now()) {
       worstTrade: signal.length ? round(Math.min(...signal.map(t => t.pnl))) : 0,
       firstDate: trades.length ? trades[0].date : null,
       lastDate: trades.length ? trades[trades.length - 1].date : null,
+      // The clock fields above (daysLive, monthsLive, profitPerMonth) move every hour with no new fill.
+      // These two let the page recompute them when viewed, so sync.ps1 can ignore that drift instead of
+      // committing it hourly. Same clock as _when, so page and build agree to the millisecond.
+      firstFillAt: trades.length ? trades[0]._when.getTime() : null,
+      clockEndAt: endAt,
     },
     equity,
   };
@@ -307,7 +316,7 @@ function main() {
           .filter(t => pausedAt === null || t._when.getTime() < pausedAt)
           .sort((a, b) => a._when - b._when);
 
-        const { stats, equity } = computeStats(trades, pausedAt === null ? Date.now() : pausedAt);
+        const { stats, equity } = computeStats(trades, pausedAt);
         strategies.push({
           id: s.id, name: s.name, type: s.type, tf: s.tf,
           style: s.style, status: s.status || 'live', pausedOn: s.pausedOn || null, description: s.description || '',

@@ -159,7 +159,7 @@
           <div style="display:flex;align-items:center;gap:11px;margin-bottom:13px;"><span style="width:26px;height:1px;background:linear-gradient(90deg,#E8B23A,transparent);"></span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#E8B23A;">Live performance</span></div>
           <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:36px;line-height:1.08;letter-spacing:-.02em;margin:0;color:#fff;">The full track record</h2>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #1d2029;border-radius:10px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#9aa0ad;"><span style="width:7px;height:7px;border-radius:50%;background:#34D399;animation:wk-pulse 2.2s ease-in-out infinite;will-change:transform,opacity;display:inline-block;"></span><span id="last-sync">Last sync 2 min ago</span></div>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #1d2029;border-radius:10px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#9aa0ad;"><span style="width:7px;height:7px;border-radius:50%;background:#34D399;animation:wk-pulse 2.2s ease-in-out infinite;will-change:transform,opacity;display:inline-block;"></span><span id="last-sync">Updated just now</span></div>
       </div>
 
       <!-- stats grid -->
@@ -500,7 +500,22 @@
     if (s.profitFactor === null || s.profitFactor === undefined) return s.grossProfit > 0 ? "∞" : "—";
     return s.profitFactor.toFixed(2);
   }
-  // Profit/month over the live record. build.js floors the divisor at 1 month,
+  // The live record runs first fill -> NOW, so daysLive / monthsLive / profitPerMonth change every hour
+  // with no new fill. data.json is only republished when the data really changes, so re-derive them here
+  // at view time from firstFillAt (and clockEndAt, the fixed end of a paused book). Same formulas as
+  // computeStats in build.js: 30.44-day months, divisor floored at 1 month so month one reads as net P&L.
+  var MS_PER_DAY = 86400000, MS_PER_MONTH = 30.44 * MS_PER_DAY;
+  function round2(n) { return Math.round(n * 100) / 100; }
+  function liveClock(s) {
+    if (!s || !s.trades || typeof s.firstFillAt !== "number") return; // older data.json: keep build values
+    var end = typeof s.clockEndAt === "number" ? s.clockEndAt : Date.now();
+    var ms = Math.max(0, end - s.firstFillAt);
+    var months = ms / MS_PER_MONTH;
+    s.daysLive = Math.floor(ms / MS_PER_DAY);
+    s.monthsLive = round2(months);
+    s.profitPerMonth = round2(s.totalPnl / Math.max(1, months));
+  }
+  // Profit/month over the live record. The divisor is floored at 1 month,
   // so inside month one this equals net P&L instead of extrapolating a rate.
   function perMonth(s) {
     if (!s.trades) return "—";
@@ -1092,6 +1107,8 @@
   }
 
   function render(d) {
+    liveClock(d.portfolio.stats);
+    d.strategies.forEach(function (st) { liveClock(st.stats); });
     var s = d.portfolio.stats;
     var eq = d.portfolio.equity || [];
     var pnlColor = s.totalPnl < 0 ? RED : GREEN;
@@ -1104,7 +1121,8 @@
     set("h-maxdd", "-" + money0(s.maxDrawdown));
     set("h-permonth", perMonth(s), s.profitPerMonth < 0 ? RED : "#fff");
     set("h-permonth-note", perMonthNote(s, true));
-    set("last-sync", "Last sync " + relTime(d.generated));
+    // generated = when the data last changed (a new fill or a backtest update), not every hourly check.
+    set("last-sync", "Updated " + relTime(d.generated));
 
     // Hero sparkline, viewBox 0 0 320 84, plot y 8..70
     var cums = eq.map(function (p) { return p.cum; });
