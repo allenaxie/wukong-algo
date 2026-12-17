@@ -13,6 +13,17 @@ $repo = $PSScriptRoot
 $env:Path += ";C:\Users\Administrator\tools\bin"   # gh on PATH for git auth
 Set-Location $repo
 
+# This runs in a hidden window, where nobody can answer a prompt. On 2026-12-14..16 git's automatic
+# cleanup (gc/repack, started by every `git commit`) hung waiting on one; the 10-minute task limit then
+# killed each run after the commit and before the push, so 38 commits never reached GitHub and the site
+# froze at 2026-12-11. So: git must fail instead of asking, never start cleanup on its own (run
+# `git gc` by hand if the repo ever needs it), and every git step that publishes is checked.
+$env:GIT_ASK_YESNO = 'false'
+$env:GIT_TERMINAL_PROMPT = '0'
+git config gc.auto 0
+git config maintenance.auto false
+function Invoke-Git { git @args; if ($LASTEXITCODE -ne 0) { throw "git $($args -join ' ') failed (exit $LASTEXITCODE)" } }
+
 # Map each strategy's live NinjaTrader CSV -> its file under data\.
 # Follow940, CCORB and CCORB-MGC were taken off the site 2026-11-24 (paper only since Oct 2026).
 # Do not map them back: their CSVs carry no account column, so Sim fills would be published as live.
@@ -80,15 +91,22 @@ $jsonChanged = [bool](
 )
 
 if (-not $csvChanged -and -not $jsonChanged) {
-  # Only the build timestamp moved — discard the churn, publish nothing.
+  # Only the build timestamp moved — discard the churn. Still push any commits an earlier run made but
+  # failed to publish, so one failed push heals itself on the next run instead of waiting for new fills.
   git checkout -- data.json
-  Write-Host "No live or backtest changes; nothing to publish."
+  $unpushed = [int](git rev-list --count origin/main..main)
+  if ($unpushed -gt 0) {
+    Invoke-Git push origin main
+    Write-Host "No new changes; pushed $unpushed commit(s) an earlier run left unpublished."
+  } else {
+    Write-Host "No live or backtest changes; nothing to publish."
+  }
   exit 0
 }
 
 # Real change -> publish.
 $reason = if ($csvChanged) { if ($jsonChanged) { "live + backtest" } else { "live trades" } } else { "backtest update" }
-git add data data.json
-git commit -m ("data: auto-update ({0}) {1:yyyy-MM-dd HH:mm} ET" -f $reason, (Get-Date)) | Out-Null
-git push origin main
+Invoke-Git add data data.json
+Invoke-Git commit -q -m ("data: auto-update ({0}) {1:yyyy-MM-dd HH:mm} ET" -f $reason, (Get-Date))
+Invoke-Git push origin main
 Write-Host "Pushed updated performance data ($reason)."
