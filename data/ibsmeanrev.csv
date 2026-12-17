@@ -1,2 +1,3 @@
 TradeId,Date,Time (ET),Strategy,Symbol,Side,Contracts,Entry,Exit,P&L (pts),P&L ($),Reason,IBS
 20261210-160000-L,10 Dec 2026,16:00:00,IBSMR,MNQ,LONG,1,26018.00,26313.25,295.25,588.60,16:00 close exit,0.030
+20261214-160000-L,14 Dec 2026,16:00:00,IBSMR,MNQ,LONG,1,26241.75,26602.50,360.75,719.60,closed by hand 16 Dec 19:33:54 ET (bot 16:00 exit ignored by NT - D16),0.002
