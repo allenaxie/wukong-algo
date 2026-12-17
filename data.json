@@ -1,26 +1,26 @@
 {
-  "generated": "2026-12-17T01:15:54.487Z",
+  "generated": "2026-12-17T21:00:02.792Z",
   "portfolio": {
     "stats": {
-      "trades": 21,
-      "wins": 9,
+      "trades": 22,
+      "wins": 10,
       "losses": 12,
-      "winRate": 42.9,
-      "totalPnl": 3070.48,
-      "daysLive": 33,
-      "monthsLive": 1.1,
-      "profitPerMonth": 2778.73,
-      "avgTrade": 146.21,
-      "avgWin": 553.23,
+      "winRate": 45.5,
+      "totalPnl": 4673.72,
+      "daysLive": 34,
+      "monthsLive": 1.13,
+      "profitPerMonth": 4128.69,
+      "avgTrade": 212.44,
+      "avgWin": 658.23,
       "avgLoss": -159.05,
-      "profitFactor": 2.61,
-      "grossProfit": 4979.04,
+      "profitFactor": 3.45,
+      "grossProfit": 6582.28,
       "grossLoss": 1908.56,
       "maxDrawdown": 943.28,
       "bestTrade": 2013.62,
       "worstTrade": -369.38,
       "firstDate": "13 Nov 2026",
-      "lastDate": "14 Dec 2026",
+      "lastDate": "17 Dec 2026",
       "firstFillAt": 1794564000000,
       "clockEndAt": null
     },
@@ -156,6 +156,12 @@
         "date": "14 Dec 2026",
         "pnl": 719.6,
         "cum": 3070.48
+      },
+      {
+        "i": 22,
+        "date": "17 Dec 2026",
+        "pnl": 1603.24,
+        "cum": 4673.72
       }
     ]
   },
@@ -170,25 +176,25 @@
       "pausedOn": null,
       "description": "Noise-area momentum on Micro Nasdaq, after published research (Zarattini, Aziz & Barbon). Each day a band is drawn around the open from the average move at each time of day over the prior 14 sessions. At the half-hour checks it trades a close outside the band in that direction, exits when price falls back inside the band or across VWAP, keeps a wide catastrophic stop, and is flat by the close.",
       "stats": {
-        "trades": 19,
-        "wins": 7,
+        "trades": 20,
+        "wins": 8,
         "losses": 12,
-        "winRate": 36.8,
-        "totalPnl": 1762.28,
-        "daysLive": 33,
-        "monthsLive": 1.1,
-        "profitPerMonth": 1594.83,
-        "avgTrade": 92.75,
-        "avgWin": 524.41,
+        "winRate": 40,
+        "totalPnl": 3365.52,
+        "daysLive": 34,
+        "monthsLive": 1.13,
+        "profitPerMonth": 2973.05,
+        "avgTrade": 168.28,
+        "avgWin": 659.26,
         "avgLoss": -159.05,
-        "profitFactor": 1.92,
-        "grossProfit": 3670.84,
+        "profitFactor": 2.76,
+        "grossProfit": 5274.08,
         "grossLoss": 1908.56,
         "maxDrawdown": 943.28,
         "bestTrade": 2013.62,
         "worstTrade": -369.38,
         "firstDate": "13 Nov 2026",
-        "lastDate": "14 Dec 2026",
+        "lastDate": "17 Dec 2026",
         "firstFillAt": 1794564000000,
         "clockEndAt": null
       },
@@ -312,6 +318,12 @@
           "date": "14 Dec 2026",
           "pnl": -133.88,
           "cum": 1762.28
+        },
+        {
+          "i": 20,
+          "date": "17 Dec 2026",
+          "pnl": 1603.24,
+          "cum": 3365.52
         }
       ],
       "trades": [
@@ -542,6 +554,18 @@
           "pnlPts": -66,
           "pnl": -133.88,
           "reason": "Band/VWAP trail"
+        },
+        {
+          "tradeId": "20261217-100000-L",
+          "date": "17 Dec 2026",
+          "time": "10:00:00",
+          "side": "LONG",
+          "contracts": 2,
+          "entry": 27288,
+          "exit": 27689.75,
+          "pnlPts": 401.75,
+          "pnl": 1603.24,
+          "reason": "Flat 15:59 ⏰"
         }
       ]
     },
@@ -560,8 +584,8 @@
         "losses": 0,
         "winRate": 100,
         "totalPnl": 1308.2,
-        "daysLive": 6,
-        "monthsLive": 0.21,
+        "daysLive": 7,
+        "monthsLive": 0.24,
         "profitPerMonth": 1308.2,
         "avgTrade": 654.1,
         "avgWin": 654.1,
