@@ -1,0 +1,29 @@
+*{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:#0a0b0f;overflow-x:hidden;}
+  ::selection{background:rgba(232,178,58,.3);color:#fff;}
+  @keyframes wk-fade{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+  @keyframes wk-glint{0%,100%{opacity:0;transform:translateX(-130%) skewX(-18deg);}20%,32%{opacity:.85;}55%{transform:translateX(240%) skewX(-18deg);}}
+  @keyframes wk-draw{from{stroke-dashoffset:1000;}to{stroke-dashoffset:0;}}
+  @keyframes wk-pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.55);}}
+  @keyframes wk-float{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-10px) rotate(2deg);}}
+  @keyframes wk-spin{to{transform:rotate(360deg);}}
+  .wk-reveal{animation:wk-fade .8s cubic-bezier(.2,.7,.2,1) both;}
+  .wk-navlink{color:#9aa0ad;text-decoration:none;font-size:14px;font-weight:500;transition:color .2s;}
+  .wk-navlink:hover{color:#E8B23A;}
+  .wk-cta{transition:transform .2s, box-shadow .2s;}
+  .wk-cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(232,178,58,.5);}
+  .wk-ghost{transition:border-color .2s,color .2s,background .2s;}
+  .wk-ghost:hover{border-color:#E8B23A;color:#E8B23A;background:rgba(232,178,58,.06);}
+  .wk-trow{transition:background .15s;}
+  .wk-trow:hover{background:rgba(232,178,58,.04);}
+  .wk-price{transition:transform .25s, border-color .25s, box-shadow .25s;}
+  .wk-price:hover{transform:translateY(-6px);border-color:#2c313d;}
+  .wk-faq summary{cursor:pointer;list-style:none;transition:color .2s;}
+  .wk-faq summary::-webkit-details-marker{display:none;}
+  .wk-faq[open] .wk-chev{transform:rotate(45deg);}
+  .wk-faq summary:hover{color:#E8B23A;}
+  .wk-link{color:#E8B23A;text-decoration:none;border-bottom:1px solid rgba(232,178,58,.3);transition:border-color .2s;}
+  .wk-link:hover{border-color:#E8B23A;}
+  .wk-input:focus{outline:none;border-color:#E8B23A;background:rgba(232,178,58,.05);}
+  body{font-family:'Manrope',sans-serif;color:#E7E9EE;}

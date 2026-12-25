@@ -9,111 +9,75 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@700&family=Space+Grotesk:wght@500;600;700&display=swap">
-<style>
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{margin:0;background:#0a0b0f;overflow-x:hidden;}
-  ::selection{background:rgba(232,178,58,.3);color:#fff;}
-  @keyframes wk-fade{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
-  @keyframes wk-glint{0%,100%{opacity:0;transform:translateX(-130%) skewX(-18deg);}20%,32%{opacity:.85;}55%{transform:translateX(240%) skewX(-18deg);}}
-  @keyframes wk-draw{from{stroke-dashoffset:1000;}to{stroke-dashoffset:0;}}
-  @keyframes wk-pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.55);}}
-  @keyframes wk-float{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-10px) rotate(2deg);}}
-  @keyframes wk-spin{to{transform:rotate(360deg);}}
-  .wk-reveal{animation:wk-fade .8s cubic-bezier(.2,.7,.2,1) both;}
-  .wk-navlink{color:#9aa0ad;text-decoration:none;font-size:14px;font-weight:500;transition:color .2s;}
-  .wk-navlink:hover{color:#E8B23A;}
-  .wk-cta{transition:transform .2s, box-shadow .2s;}
-  .wk-cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(232,178,58,.5);}
-  .wk-ghost{transition:border-color .2s,color .2s,background .2s;}
-  .wk-ghost:hover{border-color:#E8B23A;color:#E8B23A;background:rgba(232,178,58,.06);}
-  .wk-trow{transition:background .15s;}
-  .wk-trow:hover{background:rgba(232,178,58,.04);}
-  .wk-price{transition:transform .25s, border-color .25s, box-shadow .25s;}
-  .wk-price:hover{transform:translateY(-6px);border-color:#2c313d;}
-  .wk-faq summary{cursor:pointer;list-style:none;transition:color .2s;}
-  .wk-faq summary::-webkit-details-marker{display:none;}
-  .wk-faq[open] .wk-chev{transform:rotate(45deg);}
-  .wk-faq summary:hover{color:#E8B23A;}
-  .wk-link{color:#E8B23A;text-decoration:none;border-bottom:1px solid rgba(232,178,58,.3);transition:border-color .2s;}
-  .wk-link:hover{border-color:#E8B23A;}
-  .wk-input:focus{outline:none;border-color:#E8B23A;background:rgba(232,178,58,.05);}
-  body{font-family:'Manrope',sans-serif;color:#E7E9EE;}
-</style>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/observatory.css">
 </head>
 <body>
-
-
-<div style="background:#0a0b0f;font-family:'Manrope',sans-serif;color:#E7E9EE;min-height:100vh;position:relative;">
-
-  
-
-  <!-- ambient bg -->
-  <div style="position:fixed;inset:0;pointer-events:none;background:radial-gradient(80% 50% at 50% -8%, rgba(232,178,58,.07), transparent 60%), radial-gradient(60% 40% at 90% 10%, rgba(52,211,153,.04), transparent 60%);z-index:0;will-change:transform;transform:translateZ(0);"></div>
-
-  <!-- ===================== HEADER ===================== -->
-  <header style="position:sticky;top:0;z-index:50;background:rgba(10,11,15,.96);border-bottom:1px solid #16181f;will-change:transform;">
-    <div style="max-width:1200px;margin:0 auto;padding:0 28px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
-      <a href="#top" style="display:flex;align-items:center;gap:11px;text-decoration:none;">
-        <span style="position:relative;width:34px;height:34px;border:2px solid #E8B23A;border-radius:9px;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 30% 20%, rgba(232,178,58,.16), rgba(232,178,58,.02));overflow:hidden;">
-          <span style="font-family:'Noto Serif SC',serif;font-weight:700;font-size:21px;color:#F2C657;line-height:1;">悟</span>
-          <span style="position:absolute;top:0;left:0;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:wk-glint 6s ease-in-out 1.5s infinite;will-change:transform,opacity;"></span>
-        </span>
-        <span style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;letter-spacing:-.01em;color:#fff;">Wukong<span style="color:#E8B23A;">Algo</span></span>
-      </a>
-      <nav style="display:flex;align-items:center;gap:30px;">
-        <a class="wk-navlink" href="#performance">Performance</a>
-        <a class="wk-navlink" href="#lineup">Strategies</a>
-        <a class="wk-navlink" href="#about">About</a>
-        <a class="wk-navlink" href="#pricing">Pricing</a>
-        <a class="wk-navlink" href="#faq">FAQ</a>
-        <a class="wk-cta" href="#join" style="display:inline-flex;align-items:center;gap:7px;padding:9px 17px;border-radius:9px;background:linear-gradient(180deg,#F3C95A,#E8B23A);color:#1a1205;font-weight:700;font-size:13.5px;text-decoration:none;box-shadow:0 6px 18px -8px rgba(232,178,58,.6);">Join waitlist</a>
-      </nav>
-    </div>
-  </header>
-
-  <main style="position:relative;z-index:1;">
-
-    <!-- ===================== HERO ===================== -->
-    <section id="top" style="max-width:1200px;margin:0 auto;padding:74px 28px 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;">
-      <div class="wk-reveal">
-        <div style="display:inline-flex;align-items:center;gap:9px;padding:6px 13px;border:1px solid #23262f;border-radius:99px;background:rgba(255,255,255,.02);margin-bottom:24px;">
-          <span style="width:8px;height:8px;border-radius:50%;background:#34D399;animation:wk-pulse 2.2s ease-in-out infinite;will-change:transform,opacity;display:inline-block;"></span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9aa0ad;">Live · updated every fill</span>
-        </div>
-        <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:54px;line-height:1.04;letter-spacing:-.025em;margin:0 0 20px;color:#fff;text-wrap:balance;">Algorithmic trading,<br>with <span style="color:#E8B23A;">nothing hidden.</span></h1>
-        <p style="font-size:17.5px;line-height:1.6;color:#9aa0ad;max-width:500px;margin:0 0 32px;">Wukong Algo logs every live fill the strategy takes — win or loss — and publishes it here in real time. No cherry-picking, no edits, no curve-fit backtests. Just the track record, as it happens.</p>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;">
-          <a class="wk-cta" href="#performance" style="display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:11px;background:linear-gradient(180deg,#F3C95A,#E8B23A);color:#1a1205;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 28px -10px rgba(232,178,58,.55);">View live performance
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#1a1205" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-          </a>
-          <a class="wk-ghost" href="#join" style="display:inline-flex;align-items:center;padding:14px 24px;border-radius:11px;border:1px solid #2a2e38;color:#E7E9EE;font-weight:600;font-size:15px;text-decoration:none;">Join the waitlist</a>
-        </div>
-        <div style="display:flex;gap:28px;margin-top:38px;flex-wrap:wrap;">
-          <div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6b7280;margin-bottom:5px;">Verification</div><div style="font-size:14px;color:#c7ccd6;font-weight:600;">Live fills only</div></div>
-          <div style="width:1px;background:#1d2029;"></div>
-          <div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6b7280;margin-bottom:5px;">Platform</div><div style="font-size:14px;color:#c7ccd6;font-weight:600;">NinjaTrader 8</div></div>
-          <div style="width:1px;background:#1d2029;"></div>
-          <div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6b7280;margin-bottom:5px;">Markets</div><div style="font-size:14px;color:#c7ccd6;font-weight:600;">CME Micro Futures</div></div>
-        </div>
-      </div>
-
-      <!-- hero card -->
-      <div class="wk-reveal" style="animation-delay:.12s;position:relative;">
-        <!-- floating staff accent -->
-        <div style="position:absolute;right:-30px;top:-46px;opacity:.5;animation:wk-float 7s ease-in-out infinite;pointer-events:none;will-change:transform;">
-          <svg viewBox="0 0 100 100" width="72" height="72" fill="none" style="transform:rotate(34deg);">
-            <defs><linearGradient id="hs-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5c10"></stop><stop offset=".5" stop-color="#FFF1C2"></stop><stop offset="1" stop-color="#6f4a0c"></stop></linearGradient><linearGradient id="hs-d" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#15151b"></stop><stop offset=".5" stop-color="#3a3a44"></stop><stop offset="1" stop-color="#0e0e13"></stop></linearGradient></defs>
-            <rect x="46.5" y="30" width="7" height="40" rx="1.5" fill="url(#hs-d)"></rect>
-            <line x1="50" y1="31" x2="50" y2="69" stroke="#E8B23A" stroke-width=".5" opacity=".5" stroke-dasharray="1 4"></line>
-            <path d="M50 9 C 53 9,54 12,53.3 14 C 56 15.2,57 18,56.2 21 C 58 23,57.3 27.5,54.5 28.8 C 55.5 30, 54 31, 53 31.6 L53 32.2 L47 32.2 L47 31.6 C 46 31, 44.5 30, 45.5 28.8 C 42.7 27.5, 42 23, 43.8 21 C 43 18, 44 15.2, 46.7 14 C 46 12, 47 9, 50 9 Z" fill="url(#hs-g)" stroke="#7d540f" stroke-width=".4"></path>
-            <g transform="translate(0 100) scale(1 -1)"><path d="M50 9 C 53 9,54 12,53.3 14 C 56 15.2,57 18,56.2 21 C 58 23,57.3 27.5,54.5 28.8 C 55.5 30, 54 31, 53 31.6 L53 32.2 L47 32.2 L47 31.6 C 46 31, 44.5 30, 45.5 28.8 C 42.7 27.5, 42 23, 43.8 21 C 43 18, 44 15.2, 46.7 14 C 46 12, 47 9, 50 9 Z" fill="url(#hs-g)" stroke="#7d540f" stroke-width=".4"></path></g>
-          </svg>
-        </div>
-        <div style="border:1px solid #1d2029;border-radius:20px;background:linear-gradient(180deg,#111319,#0b0c11);padding:28px 28px 24px;box-shadow:0 30px 80px -40px rgba(0,0,0,.9);">
+<a class="skip-link" href="#performance">Skip to live performance</a>
+<div class="workspace">
+<div class="page-sparks" aria-hidden="true">
+ <i style="--x:-8%;--d:8.4s;--delay:-3.1s;--dx:19vw;--len:11px;--light:0.85"></i>
+ <i style="--x:3%;--d:6.9s;--delay:-5.0s;--dx:17vw;--len:15px;--light:0.95"></i>
+ <i style="--x:8%;--d:10.4s;--delay:-1.9s;--dx:18vw;--len:7px;--light:0.55"></i>
+ <i style="--x:16%;--d:7.5s;--delay:-3.3s;--dx:22vw;--len:12px;--light:0.88"></i>
+ <i style="--x:23%;--d:11.5s;--delay:-8.7s;--dx:15vw;--len:8px;--light:0.6"></i>
+ <i style="--x:28%;--d:8.1s;--delay:-5.9s;--dx:20vw;--len:13px;--light:0.9"></i>
+ <i style="--x:35%;--d:6.4s;--delay:-2.8s;--dx:20vw;--len:16px;--light:1"></i>
+ <i style="--x:42%;--d:10.1s;--delay:-7.1s;--dx:14vw;--len:8px;--light:0.65"></i>
+ <i style="--x:48%;--d:9.2s;--delay:-4.2s;--dx:18vw;--len:11px;--light:0.8"></i>
+ <i style="--x:56%;--d:7.3s;--delay:-1.7s;--dx:22vw;--len:14px;--light:0.95"></i>
+ <i style="--x:63%;--d:11.7s;--delay:-9.2s;--dx:16vw;--len:8px;--light:0.6"></i>
+ <i style="--x:69%;--d:8.7s;--delay:-6.4s;--dx:21vw;--len:13px;--light:0.9"></i>
+ <i style="--x:76%;--d:6.8s;--delay:-3.3s;--dx:20vw;--len:15px;--light:0.96"></i>
+ <i style="--x:83%;--d:10.5s;--delay:-7.8s;--dx:15vw;--len:9px;--light:0.65"></i>
+ <i style="--x:90%;--d:8.3s;--delay:-2.2s;--dx:16vw;--len:12px;--light:0.85"></i>
+ <i style="--x:-13%;--d:12.2s;--delay:-7.5s;--dx:18vw;--len:8px;--light:0.57"></i>
+ <i style="--x:4%;--d:9.7s;--delay:-4.8s;--dx:16vw;--len:9px;--light:0.7"></i>
+ <i style="--x:33%;--d:11.8s;--delay:-1.2s;--dx:18vw;--len:8px;--light:0.56"></i>
+ <i style="--x:60%;--d:9.4s;--delay:-5.0s;--dx:19vw;--len:11px;--light:0.8"></i>
+ <i style="--x:78%;--d:12.6s;--delay:-9.1s;--dx:14vw;--len:7px;--light:0.55"></i>
+</div>
+<header class="public-header"><div class="public-header-inner">
+ <a href="#top" class="brand public-brand" aria-label="Wukong Algo home"><span class="brand-mark">悟</span><span>Wukong<span class="brand-gold">Algo</span></span></a>
+ <nav class="site-nav public-nav" aria-label="Main navigation">
+  <a href="#performance" class="rail-link current">Performance</a><a href="#lineup" class="rail-link">Strategies</a><a href="#about" class="rail-link">About</a><a href="#pricing" class="rail-link">Pricing</a><a href="#faq" class="rail-link">FAQ</a><a href="#join" class="rail-link rail-join">Signal plans ↗</a>
+ </nav></div></header>
+<main id="top" class="workspace-main">
+<section class="public-hero" aria-labelledby="hero-title">
+ <div class="hero-copy">
+  <div class="proof-pill"><i></i><span>LIVE FILLS · PUBLIC RECORD</span></div>
+  <h1 id="hero-title">Algorithmic trading,<br><span>with nothing hidden.</span></h1>
+  <p>Wukong Algo publishes the realized results of its rules-based micro-futures strategies. Explore every logged fill, win or loss, in the public track record. No backtest figures in the live tracker.</p>
+  <div class="hero-actions"><a class="hero-primary" id="hero-compare" href="#equity"><span id="hero-compare-label">Explore equity</span> <span>↗</span></a><a class="hero-secondary" href="#ledger">View trade log</a></div>
+  <div class="hero-facts"><div><span>VERIFICATION</span><strong>Live fills only</strong></div><div><span>PLATFORM</span><strong>NinjaTrader 8</strong></div><div><span>MARKETS</span><strong>CME Micro Futures</strong></div></div>
+ </div>
+ <div class="hero-visual"><div class="hero-art" aria-hidden="true"><div class="art-grid"></div><div class="sage-art-stage" data-art-status="approved-sage" aria-hidden="true">
+ <div class="sage-rim"></div>
+ <svg class="sage-cloud sage-cloud-back" viewBox="0 0 600 260" fill="none">
+  <defs><linearGradient id="cloud-gold-back" x1="20" y1="210" x2="590" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#b27d32" stop-opacity=".05"/><stop offset=".43" stop-color="#e8b756" stop-opacity=".62"/><stop offset="1" stop-color="#e9cb86" stop-opacity=".06"/></linearGradient></defs>
+  <g stroke="url(#cloud-gold-back)" stroke-width="1.7" stroke-linecap="round">
+   <path d="M-25 62 C38 37 78 76 132 54 C160 42 150 9 123 16 C105 20 107 40 123 37 C140 34 142 13 158 12 C177 8 199 19 201 39 C202 65 159 75 135 71 C101 66 67 95 5 91"/>
+   <path d="M396 41 C431 15 465 56 497 36 C522 20 505 -8 485 3 C473 9 479 24 490 21 C511 14 531 21 533 40 C537 63 505 74 475 65 C446 56 427 76 398 78"/>
+   <path d="M382 202 C414 177 451 213 486 191 C508 175 495 153 473 161 C458 167 461 185 476 181 C497 175 518 183 520 202 C524 230 483 237 451 224 C426 214 404 235 374 238"/>
+   <path d="M-10 220 C37 194 65 219 106 203 C127 193 120 169 100 174 C87 177 87 190 100 190 C119 184 135 189 138 203 C142 229 106 239 67 232 C30 225 19 247 -20 245"/>
+  </g>
+ </svg>
+ <div class="sage-character"><img src="assets/Wukong-wise-sage-cutout.webp" width="1400" height="596" alt="" draggable="false" decoding="async"></div>
+ <svg class="sage-cloud sage-cloud-front" viewBox="0 0 600 260" fill="none">
+  <g stroke="#c79647" stroke-opacity=".29" stroke-width="1.15" stroke-linecap="round">
+   <path d="M9 138 C39 112 75 140 99 123 C112 113 107 101 95 103 C80 105 82 118 93 117 C117 112 132 125 125 140 C118 160 82 149 58 155 C38 160 25 172 5 174"/>
+   <path d="M464 108 C494 85 525 112 550 95 C569 81 556 63 540 72 C529 78 536 87 546 83 C565 79 578 92 573 106 C565 124 538 119 520 125 C502 131 485 144 464 140"/>
+  </g>
+ </svg>
+ <svg class="sage-embers" viewBox="0 0 600 260" fill="#f0c171">
+  <circle cx="91" cy="129" r="1.5" style="--ember-delay:-2s;--ember-power:15px"/><circle cx="170" cy="29" r="1" style="--ember-delay:-6s;--ember-power:10px"/><circle cx="426" cy="90" r="1.6" style="--ember-delay:-1s;--ember-power:19px"/><circle cx="538" cy="171" r="1.2" style="--ember-delay:-4s;--ember-power:14px"/><circle cx="257" cy="36" r=".9" style="--ember-delay:-8s;--ember-power:9px"/><circle cx="326" cy="197" r="1.2" style="--ember-delay:-3s;--ember-power:14px"/>
+ </svg>
+ 
+</div><div class="art-caption">悟空 / DISCIPLINE OVER IMPULSE</div></div>
+  <div class="portfolio-label"><span>PORTFOLIO / ALL STRATEGIES</span><span>REALIZED RECORD</span></div><div class="portfolio-card" style="border:1px solid #1d2029;border-radius:20px;background:linear-gradient(180deg,#111319,#0b0c11);padding:28px 28px 24px;box-shadow:0 30px 80px -40px rgba(0,0,0,.9);">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;">
             <div>
-              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6b7280;margin-bottom:9px;">Net P&amp;L · since inception</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6b7280;margin-bottom:9px;">Portfolio net P&amp;L · realized</div>
               <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:44px;line-height:1;color:#34D399;letter-spacing:-.02em;" id="h-netpnl">—</div>
             </div>
             <div style="text-align:right;">
@@ -121,6 +85,7 @@
               <div style="font-size:12px;color:#6b7280;margin-top:8px;" id="h-trades">—</div>
             </div>
           </div>
+          <div class="hero-data-meta"><span id="hero-range">Record period —</span><span id="hero-data-status" role="status">Loading snapshot…</span></div>
           <!-- sparkline -->
           <svg viewBox="0 0 320 84" width="100%" height="84" preserveAspectRatio="none" style="display:block;">
             <defs>
@@ -137,77 +102,90 @@
             <div style="border:1px solid #1b1e27;border-radius:11px;padding:12px;"><div style="font-size:11px;color:#6b7280;margin-bottom:5px;">Profit / month</div><div style="font-family:'JetBrains Mono',monospace;font-weight:600;font-size:18px;color:#fff;" id="h-permonth">—</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#5a606b;margin-top:3px;" id="h-permonth-note"></div></div>
           </div>
         </div>
-      </div>
-    </section>
+  <div class="portfolio-footnote">Realized historical performance. Not a forecast.</div>
+ </div>
+</section>
+<div class="proof-strip"><span><i>✓</i> No cherry-picking</span><span><i>✓</i> Live fills separate from backtests</span><span><i>✓</i> Full logged records</span></div>
+<section id="performance" class="performance-workspace">
+ <div class="dashboard-header"><div class="workspace-heading"><span class="breadcrumb">PERFORMANCE / TRANSPARENCY</span><h2>The full track record<span>.</span></h2><p>Inspect the equity, compare live strategies, and look inside every logged session.</p></div><div class="header-tools"><div class="snapshot-status" style="display:flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #1d2029;border-radius:10px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#9aa0ad;"><span style="width:7px;height:7px;border-radius:50%;background:#34D399;animation:wk-pulse 2.2s ease-in-out infinite;will-change:transform,opacity;display:inline-block;"></span><span><span id="last-sync" role="status">Loading snapshot…</span><time class="snapshot-at" id="snapshot-at" hidden></time></span></div></div></div>
+ <nav class="record-links" aria-label="Track record navigation"><a href="#equity" class="rail-link">Equity explorer ↗</a><a href="#calendar" class="rail-link">Daily P&amp;L ↗</a><a href="#ledger" class="rail-link">Trade ledger ↗</a></nav>
 
-    <!-- marquee strip -->
-    <div style="border-top:1px solid #14161d;border-bottom:1px solid #14161d;background:rgba(255,255,255,.012);margin-top:30px;">
-      <div style="max-width:1200px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;gap:40px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#7b818d;">
-        <span style="color:#E8B23A;letter-spacing:.16em;text-transform:uppercase;">Principles —</span>
-        <span>◇ No cherry-picking</span>
-        <span>◇ Live fills only</span>
-        <span>◇ Risk before reward</span>
-        <span>◇ Every loss published</span>
-        <span>◇ Systematic, never discretionary</span>
-      </div>
-    </div>
-
-    <!-- ===================== PERFORMANCE ===================== -->
-    <section id="performance" style="max-width:1200px;margin:0 auto;padding:84px 28px;scroll-margin-top:80px;">
-      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px;flex-wrap:wrap;">
-        <div>
-          <div style="display:flex;align-items:center;gap:11px;margin-bottom:13px;"><span style="width:26px;height:1px;background:linear-gradient(90deg,#E8B23A,transparent);"></span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#E8B23A;">Live performance</span></div>
-          <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:36px;line-height:1.08;letter-spacing:-.02em;margin:0;color:#fff;">The full track record</h2>
+      <!-- by-strategy comparison strip (shown only when 2+ live strategies) -->
+      <div id="wk-bystrat-wrap" style="display:none;margin-top:14px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6b7280;">STRATEGY / SELECT VIEW</span>
+          <span style="flex:1;height:1px;background:#15171e;"></span>
+          <span style="font-size:11.5px;color:#5a606b;">Live-record metrics update together</span>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #1d2029;border-radius:10px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#9aa0ad;"><span style="width:7px;height:7px;border-radius:50%;background:#34D399;animation:wk-pulse 2.2s ease-in-out infinite;will-change:transform,opacity;display:inline-block;"></span><span id="last-sync">Updated just now</span></div>
+        <div id="wk-bystrat" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;"></div>
       </div>
 
+<section class="metrics-deck" aria-label="Selected live record">
+ <div class="record-heading"><span class="label-small"><i></i> LIVE RECORD</span><span class="scope-label">Selected strategy · realized results</span><span class="record-meta">CME MICRO FUTURES / NT8</span></div>
       <!-- stats grid -->
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;">
+      <div class="metric-grid" aria-label="Selected strategy key metrics" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;">
         <div style="border:1px solid #1b1e27;border-radius:15px;background:linear-gradient(180deg,#111319,#0c0d12);padding:20px;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b7280;margin-bottom:11px;">Net P&amp;L</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;color:#34D399;" id="s-netpnl">—</div></div>
         <div style="border:1px solid #1b1e27;border-radius:15px;background:linear-gradient(180deg,#111319,#0c0d12);padding:20px;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b7280;margin-bottom:11px;">Win rate</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;color:#fff;" id="s-winrate">—</div></div>
         <div style="border:1px solid #1b1e27;border-radius:15px;background:linear-gradient(180deg,#111319,#0c0d12);padding:20px;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b7280;margin-bottom:11px;">Profit factor</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;color:#fff;" id="s-pf">—</div></div>
         <div style="border:1px solid #1b1e27;border-radius:15px;background:linear-gradient(180deg,#111319,#0c0d12);padding:20px;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b7280;margin-bottom:11px;">Total trades</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;color:#fff;" id="s-trades">—</div></div>
       </div>
 
+
+
+</section>
+<div id="equity" class="section-label"><span>01</span><h2>Equity explorer</h2><span>Original realized record · interactive readout</span></div>
       <!-- chart + side stats -->
-      <div style="display:grid;grid-template-columns:1fr 270px;gap:14px;">
-        <div style="border:1px solid #1b1e27;border-radius:18px;background:linear-gradient(180deg,#111319,#0b0c11);padding:24px 22px 16px;">
+      <div class="chart-layout" style="display:grid;grid-template-columns:1fr 270px;gap:14px;">
+        <div class="equity-card" style="border:1px solid #1b1e27;border-radius:18px;background:linear-gradient(180deg,#111319,#0b0c11);padding:24px 22px 16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
             <div style="font-weight:600;font-size:15px;color:#E7E9EE;">Cumulative net P&amp;L</div>
-            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b7280;" id="eq-range">—</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b7280;" id="eq-range">—</div><div id="compare-span" class="compare-span" hidden>—</div>
           </div>
-          <div style="position:relative;">
+          <div class="chart-toolbar"><div class="chart-tabs" role="group" aria-label="Equity display"><button type="button" id="selected-mode" aria-pressed="true">Selected record</button><button type="button" id="compare-mode" aria-pressed="false" hidden>Compare strategies</button></div><span class="chart-instruction" id="chart-instruction">Explore any recorded point</span></div>
+          <div id="selected-pane">
+          <div id="equity-plot" tabindex="0" role="region" aria-label="Equity chart; arrow keys explore recorded points" style="position:relative;">
             <!-- gridlines + labels -->
             <svg viewBox="0 0 1000 300" width="100%" height="300" preserveAspectRatio="none" style="display:block;">
               <defs>
-                <linearGradient id="eq-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(232,178,58,.20)"></stop><stop offset=".7" stop-color="rgba(232,178,58,.03)"></stop><stop offset="1" stop-color="rgba(232,178,58,0)"></stop></linearGradient>
-                <linearGradient id="eq-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C8901F"></stop><stop offset=".6" stop-color="#E8B23A"></stop><stop offset="1" stop-color="#34D399"></stop></linearGradient>
+                <linearGradient id="eq-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(232,178,58,.23)"></stop><stop offset=".7" stop-color="rgba(232,178,58,.04)"></stop><stop offset="1" stop-color="rgba(232,178,58,0)"></stop></linearGradient>
+                <linearGradient id="eq-paint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bd8e2b"></stop><stop offset=".6" stop-color="#e8b651"></stop><stop offset="1" stop-color="#ffe0a0"></stop></linearGradient>
               </defs>
-              <line x1="0" y1="290" x2="1000" y2="290" stroke="#1b1e27" stroke-width="1"></line>
-              <line x1="0" y1="196" x2="1000" y2="196" stroke="#15171e" stroke-width="1"></line>
-              <line x1="0" y1="103" x2="1000" y2="103" stroke="#15171e" stroke-width="1"></line>
-              <line x1="0" y1="14" x2="1000" y2="14" stroke="#15171e" stroke-width="1"></line>
+              <line x1="0" y1="290" x2="1000" y2="290" stroke="#32353c" stroke-width="1"></line>
+              <line x1="0" y1="196" x2="1000" y2="196" stroke="#292c33" stroke-width="1"></line>
+              <line x1="0" y1="103" x2="1000" y2="103" stroke="#292c33" stroke-width="1"></line>
+              <line x1="0" y1="14" x2="1000" y2="14" stroke="#292c33" stroke-width="1"></line>
               <!-- Flat baseline placeholder; renderPerf() replaces this from live data.json (never ship a fake curve). -->
               <path d="M0 290 L1000 290 L1000 300 L0 300 Z" id="eq-area" fill="url(#eq-fill)"></path>
-              <path id="eq-line" pathLength="1000" d="M0 290 L1000 290" fill="none" stroke="url(#eq-line)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1000" style="animation:wk-draw 2.6s ease-out .2s both;"></path>
+              <path id="eq-line" pathLength="1000" d="M0 290 L1000 290" fill="none" stroke="url(#eq-paint)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
             </svg>
+            <svg class="cursor-overlay" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><line id="selected-zero" class="zero-line" x1="0" x2="1000" y1="0" y2="0" hidden></line><g id="selected-cursor" hidden><line id="selected-crosshair" x1="0" x2="0" y1="14" y2="290" stroke="#f1cf83" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"></line><circle id="selected-dot" cx="0" cy="0" r="5" fill="#f7d88d" stroke="#0b0d11" stroke-width="2" vector-effect="non-scaling-stroke"></circle></g></svg>
             <!-- y labels -->
             <div style="position:absolute;top:0;left:0;height:300px;width:100%;pointer-events:none;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#5a606b;">
-              <span style="position:absolute;left:2px;top:7px;" id="eq-y0">$60k</span>
-              <span style="position:absolute;left:2px;top:96px;" id="eq-y1">$40k</span>
-              <span style="position:absolute;left:2px;top:189px;" id="eq-y2">$20k</span>
-              <span style="position:absolute;left:2px;top:280px;" id="eq-y3">$0</span>
+              <span style="position:absolute;left:2px;top:7px;" id="eq-y0">—</span>
+              <span style="position:absolute;left:2px;top:96px;" id="eq-y1">—</span>
+              <span style="position:absolute;left:2px;top:189px;" id="eq-y2">—</span>
+              <span style="position:absolute;left:2px;top:280px;" id="eq-y3">—</span>
             </div>
           </div>
           <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#5a606b;margin-top:6px;padding:0 4px;" id="eq-months">
-            <span>Aug</span><span>Oct</span><span>Dec</span><span>Feb</span><span>Apr</span><span>Jun</span>
+            
+          </div>
+          <div class="point-controls"><label for="selected-range"><span>RECORDED POINT</span><strong id="point-index">—</strong></label><input type="range" id="selected-range" min="0" max="0" value="0" aria-label="Explore recorded fill points" disabled><button type="button" id="point-latest" disabled>Latest ↗</button></div>
+          <div class="point-readout" aria-live="polite"><div><span>DATE (ET)</span><strong id="point-date">—</strong></div><div><span>CUMULATIVE P&amp;L</span><strong id="point-cum">—</strong></div><div><span>FILL P&amp;L</span><strong id="point-pnl">—</strong></div></div>
+          <p class="chart-footnote">Each point is one logged fill, in order. Move, tap, or use the slider to inspect exact values. The original equity axis is fill sequence, not elapsed time.</p>
+          </div>
+          <div id="compare-pane" hidden>
+            <div class="compare-caption"><strong>Daily strategy comparison</strong><span>All strategies on the same ET date axis · selected book emphasized. Separate from the selected-record metrics.</span></div>
+            <div id="compare-plot" tabindex="0" role="region" aria-label="Strategy equity comparison; arrow keys explore dates"><svg id="compare-svg" role="img" aria-label="Daily cumulative realized P&amp;L step curves"></svg></div>
+            <div class="point-controls"><label for="compare-range"><span>COMMON LOGGED DATE</span><strong id="compare-date">—</strong></label><input id="compare-range" type="range" min="0" max="0" value="0" aria-label="Explore comparison dates" disabled><button id="compare-latest" type="button" disabled>Latest ↗</button></div>
+            <div id="compare-legend" class="compare-legend" aria-live="polite"></div>
+            <p class="chart-footnote">Daily closing cumulative values come directly from the logged equity points. Days without a fill carry the last value; this is not mark-to-market or a return percentage.</p>
           </div>
         </div>
 
         <!-- side stats -->
-        <div style="display:flex;flex-direction:column;gap:14px;">
-          <div style="border:1px solid #1b1e27;border-radius:18px;background:linear-gradient(180deg,#111319,#0c0d12);padding:18px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;">
+        <aside class="chart-side" aria-label="Selected strategy risk metrics" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="risk-card" style="border:1px solid #1b1e27;border-radius:18px;background:linear-gradient(180deg,#111319,#0c0d12);padding:18px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;"><header class="risk-header"><span>RISK &amp; QUALITY</span><strong>Record profile</strong><small>Realized fills only</small></header>
             <div><div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#6b7280;margin-bottom:6px;">Max drawdown</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#E7E9EE;" id="ss-maxdd">—</div></div>
             <div style="height:1px;background:#1b1e27;"></div>
             <div><div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#6b7280;margin-bottom:6px;">Profit / month</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#E7E9EE;" id="ss-permonth">—</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#5a606b;margin-top:4px;" id="ss-permonth-note"></div></div>
@@ -216,33 +194,24 @@
             <div style="height:1px;background:#1b1e27;"></div>
             <div><div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#6b7280;margin-bottom:6px;">Best trade</div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#E7E9EE;" id="ss-best">—</div></div>
           </div>
-        </div>
+        </aside>
       </div>
 
-      <!-- by-strategy comparison strip (shown only when 2+ live strategies) -->
-      <div id="wk-bystrat-wrap" style="display:none;margin-top:14px;">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6b7280;">By strategy</span>
-          <span style="flex:1;height:1px;background:#15171e;"></span>
-          <span style="font-size:11.5px;color:#5a606b;">click a card to filter the chart &amp; log above</span>
-        </div>
-        <div id="wk-bystrat" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;"></div>
-      </div>
-
-      <!-- daily P&L calendar (follows the same view switcher as the chart + log) -->
+      <div id="calendar" class="section-label"><span>02</span><h2>Daily performance</h2><span>Select a logged day to inspect its fills</span></div>
       <div id="wk-cal-wrap" style="display:none;border:1px solid #1b1e27;border-radius:18px;background:linear-gradient(180deg,#111319,#0b0c11);margin-top:14px;padding:22px 22px 20px;position:relative;">
         <div id="wk-cal-head"></div>
-        <div id="wk-cal-grid"></div>
+        <div class="calendar-body"><div class="calendar-main"><p class="scroll-hint">Scroll across for every day and weekly totals →</p><div class="calendar-scroll" tabindex="0" aria-label="Calendar grid, scroll horizontally when needed"><div id="wk-cal-grid"></div></div></div>
+        <div class="day-inspector" id="day-inspector" aria-label="Selected trading day"><div class="day-intro" aria-live="polite"><span>SESSION INSPECTOR</span><strong id="day-label">Select a trading day</strong><small id="day-detail">See the actual fills behind any green or red calendar cell.</small></div><div id="day-rows" class="day-rows"></div><div class="day-actions"><button type="button" id="day-back" hidden>Back to day ↑</button><button type="button" id="day-clear" hidden>Clear selection ×</button></div></div></div>
         <div id="wk-cal-tip" style="display:none;position:absolute;z-index:20;width:246px;border:1px solid #23262f;border-radius:12px;background:#111319;box-shadow:0 18px 40px -18px rgba(0,0,0,.9);padding:13px 14px;pointer-events:none;"></div>
       </div>
 
-      <!-- recent trades -->
-      <div style="border:1px solid #1b1e27;border-radius:18px;background:linear-gradient(180deg,#111319,#0b0c11);margin-top:14px;overflow:hidden;">
+      <div id="ledger" class="section-label"><span>03</span><h2>The ledger</h2><span>Every fill. Every outcome.</span></div>
+      <div class="ledger-card" style="border:1px solid #1b1e27;border-radius:18px;background:linear-gradient(180deg,#111319,#0b0c11);margin-top:14px;overflow:hidden;">
         <div style="display:flex;justify-content:space-between;align-items:center;padding:20px 22px 14px;">
           <div style="font-weight:600;font-size:15px;color:#E7E9EE;">Recent trades</div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b7280;">showing: <span id="strat-name" style="color:#E8B23A;">NoiseMom</span></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b7280;">showing: <span id="strat-name" style="color:#E8B23A;">—</span></div>
         </div>
-        <div style="overflow-x:auto;">
+        <p class="scroll-hint log-hint">Scroll across for every trade field →</p><div class="table-scroll" tabindex="0" aria-label="Full trade log, scroll horizontally when needed" style="overflow-x:auto;">
         <table style="width:100%;border-collapse:collapse;font-size:13.5px;min-width:680px;">
           <thead>
             <tr style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#5a606b;">
@@ -268,8 +237,8 @@
           <div id="trade-pager" style="display:none;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;"></div>
         </div>
       </div>
-    </section>
 
+</section>
     <!-- ===================== STRATEGY LINEUP ===================== -->
     <section id="lineup" style="max-width:1200px;margin:0 auto;padding:84px 28px;scroll-margin-top:80px;">
       <div style="display:flex;align-items:center;gap:11px;margin-bottom:14px;"><span style="width:26px;height:1px;background:linear-gradient(90deg,#E8B23A,transparent);"></span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#E8B23A;">The lineup</span></div>
@@ -282,7 +251,7 @@
     <!-- ===================== ABOUT ===================== -->
     <section id="about" style="border-top:1px solid #14161d;background:rgba(255,255,255,.012);scroll-margin-top:66px;">
       <div style="max-width:1200px;margin:0 auto;padding:84px 28px;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+        <div class="about-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
           <div>
             <div style="display:flex;align-items:center;gap:11px;margin-bottom:14px;"><span style="width:26px;height:1px;background:linear-gradient(90deg,#E8B23A,transparent);"></span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#E8B23A;">The philosophy</span></div>
             <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:0 0 22px;color:#fff;">Discipline of the Monkey King.</h2>
@@ -290,25 +259,13 @@
             <p style="font-size:16px;line-height:1.7;color:#9aa0ad;margin:0 0 18px;">Every position is taken by code — no overrides, no gut calls, no "this time is different." The algorithm reads the market, sizes the risk, and executes. Then it writes down exactly what it did, and we publish it here. The wins and the losses get the same ink.</p>
             <p style="font-size:16px;line-height:1.7;color:#9aa0ad;margin:0;">Most track records are marketing. This one is a receipt.</p>
           </div>
-          <div style="display:flex;justify-content:center;align-items:center;position:relative;">
-            <div style="position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(232,178,58,.10),transparent 65%);"></div>
-            <svg viewBox="0 0 100 100" width="240" height="240" fill="none" style="position:relative;animation:wk-float 8s ease-in-out infinite;will-change:transform;">
-              <defs><linearGradient id="ab-cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCE9A8"></stop><stop offset=".5" stop-color="#E8B23A"></stop><stop offset="1" stop-color="#915F11"></stop></linearGradient></defs>
-              <path d="M37.99 41.61 A30.5 30.5 0 1 0 53.99 41.61" stroke="#5e3f0a" stroke-width="7.5" stroke-linecap="round" opacity=".5"></path>
-              <path d="M37.99 41.61 A30.5 30.5 0 1 0 53.99 41.61" stroke="url(#ab-cg)" stroke-width="5.5" stroke-linecap="round"></path>
-              <path d="M37.99 41.61 A30.5 30.5 0 1 0 53.99 41.61" stroke="#FFF7DD" stroke-width="1" stroke-linecap="round" stroke-dasharray="1.5 9" opacity=".55"></path>
-              <g fill="#C8901F" stroke="#FBE6A6" stroke-width=".5"><rect x="19.5" y="56" width="6" height="7" rx="1.5" transform="rotate(-58 22.5 59.5)"></rect><rect x="74.5" y="56" width="6" height="7" rx="1.5" transform="rotate(58 77.5 59.5)"></rect></g>
-              <path d="M42.00 33.00 L41.85 32.88 L41.76 32.71 L41.74 32.49 L41.81 32.26 L41.97 32.05 L42.21 31.88 L42.52 31.78 L42.89 31.77 L43.28 31.86 L43.66 32.08 L44.00 32.41 L44.27 32.85 L44.44 33.38 L44.48 33.97 L44.36 34.59 L44.09 35.21 L43.65 35.77 L43.07 36.25 L42.35 36.59 L41.54 36.77 L40.66 36.76 L39.77 36.54 L38.92 36.10 L38.16 35.46 L37.54 34.62 L37.10 33.64 L36.89 32.54 L36.93 31.37 L37.25 30.21 L37.83 29.11 L38.67 28.14 L39.74 27.35 L41.00 26.81 L42.38 26.55 L43.83 26.61 L45.27 26.99 L46.63 27.71 L47.83 28.74 L48.79 30.03 L49.46 31.55 L49.79 33.22 L49.74 34.96 L49.29 36.68 L48.46 38.31 L47.26 39.74 L45.75 40.90 L43.98 41.71 L42.03 42.12 L40.00 42.09 L37.99 41.61" stroke="url(#ab-cg)" stroke-width="4" stroke-linecap="round"></path>
-              <path d="M58.00 33.00 L58.19 33.04 L58.38 33.00 L58.56 32.87 L58.69 32.67 L58.75 32.42 L58.72 32.12 L58.60 31.81 L58.37 31.53 L58.05 31.29 L57.64 31.13 L57.16 31.08 L56.65 31.16 L56.14 31.37 L55.66 31.73 L55.26 32.21 L54.97 32.82 L54.81 33.52 L54.82 34.27 L55.02 35.04 L55.41 35.78 L55.98 36.44 L56.72 36.98 L57.60 37.35 L58.59 37.52 L59.62 37.46 L60.66 37.16 L61.64 36.61 L62.50 35.83 L63.19 34.85 L63.66 33.69 L63.86 32.43 L63.78 31.10 L63.39 29.79 L62.69 28.56 L61.72 27.49 L60.50 26.63 L59.08 26.05 L57.52 25.80 L55.91 25.89 L54.32 26.35 L52.83 27.17 L51.53 28.33 L50.49 29.78 L49.78 31.46 L49.46 33.30 L49.54 35.20 L50.06 37.08 L50.99 38.84 L52.32 40.38 L53.99 41.61" stroke="url(#ab-cg)" stroke-width="4" stroke-linecap="round"></path>
-              <circle cx="42.4" cy="33.4" r="1.5" fill="#915F11"></circle><circle cx="57.6" cy="33.4" r="1.5" fill="#915F11"></circle>
-            </svg>
-          </div>
+          <div class="provenance-card"><span>TRANSPARENCY / PRINCIPLES</span><h3>What this record includes</h3><ul><li>Real-money closed fills</li><li>Wins and losses, without selection</li><li>Realized performance, net of logged costs</li><li>Backtest results separately labeled</li></ul><a href="#ledger">Inspect the full trade ledger ↗</a></div>
         </div>
 
         <!-- how it works -->
         <div style="margin-top:64px;">
           <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#6b7280;margin-bottom:24px;">How the track record is built</div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+          <div class="method-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
             <div style="border:1px solid #1b1e27;border-radius:16px;background:linear-gradient(180deg,#111319,#0c0d12);padding:24px;">
               <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#E8B23A;margin-bottom:12px;">01</div>
               <div style="font-weight:600;font-size:16px;color:#fff;margin-bottom:8px;">The algo executes live</div>
@@ -333,49 +290,49 @@
     <section id="pricing" style="max-width:1200px;margin:0 auto;padding:84px 28px;scroll-margin-top:66px;">
       <div style="text-align:center;margin-bottom:46px;">
         <div style="display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:14px;"><span style="width:26px;height:1px;background:linear-gradient(90deg,transparent,#E8B23A);"></span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#E8B23A;">Pricing</span><span style="width:26px;height:1px;background:linear-gradient(90deg,#E8B23A,transparent);"></span></div>
-        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;color:#fff;">Follow along, or follow the trades</h2>
-        <p style="font-size:16px;color:#9aa0ad;margin:0;max-width:520px;margin:0 auto;">The performance page is free forever. Paid tiers unlock live signals across our growing suite of strategies — launching soon.</p>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;color:#fff;">Follow the record. Signals are planned.</h2>
+        <p style="font-size:16px;color:#9aa0ad;margin:0;max-width:520px;margin:0 auto;">The public performance record is available to explore. The paid tiers below are proposed; subscriptions are not open yet.</p>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch;">
+      <div class="pricing-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch;">
         <!-- free -->
         <div class="wk-price" style="border:1px solid #1b1e27;border-radius:20px;background:linear-gradient(180deg,#111319,#0b0c11);padding:30px 26px;display:flex;flex-direction:column;">
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9aa0ad;margin-bottom:16px;">Transparency</div>
-          <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:6px;"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:42px;color:#fff;">$0</span><span style="color:#6b7280;font-size:14px;">/ forever</span></div>
+          <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:6px;"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:42px;color:#fff;">$0</span><span style="color:#6b7280;font-size:14px;">/ public record</span></div>
           <p style="font-size:13.5px;color:#9aa0ad;margin:0 0 22px;line-height:1.5;">Watch the strategy work, in full.</p>
           <div style="display:flex;flex-direction:column;gap:12px;flex:1;">
-            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c7ccd6;"><span style="color:#34D399;margin-top:1px;">✓</span> Live equity curve &amp; full stats</div>
+            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c7ccd6;"><span style="color:#34D399;margin-top:1px;">✓</span> Published equity curve &amp; full stats</div>
             <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c7ccd6;"><span style="color:#34D399;margin-top:1px;">✓</span> Complete trade log</div>
-            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c7ccd6;"><span style="color:#34D399;margin-top:1px;">✓</span> Monthly performance report</div>
+            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c7ccd6;"><span style="color:#34D399;margin-top:1px;">✓</span> Monthly performance totals</div>
             <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c7ccd6;"><span style="color:#34D399;margin-top:1px;">✓</span> Drawdown &amp; risk metrics</div>
           </div>
           <a class="wk-ghost" href="#performance" style="margin-top:26px;display:flex;justify-content:center;padding:12px;border-radius:11px;border:1px solid #2a2e38;color:#E7E9EE;font-weight:600;font-size:14px;text-decoration:none;">View performance</a>
         </div>
         <!-- pro / popular -->
         <div class="wk-price" style="border:1px solid #E8B23A;border-radius:20px;background:linear-gradient(180deg,#16140d,#0d0c0a);padding:30px 26px;display:flex;flex-direction:column;position:relative;box-shadow:0 24px 70px -34px rgba(232,178,58,.45);">
-          <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#F3C95A,#E8B23A);color:#1a1205;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:99px;">Most popular</div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#E8B23A;margin-bottom:16px;">Signals</div>
+          <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#F3C95A,#E8B23A);color:#1a1205;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:99px;">Planned tier</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#E8B23A;margin-bottom:16px;">Signals · proposed</div>
           <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:6px;"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:42px;color:#fff;">$49</span><span style="color:#6b7280;font-size:14px;">/ month</span></div>
-          <p style="font-size:13.5px;color:#9aa0ad;margin:0 0 22px;line-height:1.5;">Get every entry and exit in real time.</p>
+          <p style="font-size:13.5px;color:#9aa0ad;margin:0 0 22px;line-height:1.5;">Planned entry and exit alerts, if the service launches.</p>
           <div style="display:flex;flex-direction:column;gap:12px;flex:1;">
             <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#E7E9EE;"><span style="color:#E8B23A;margin-top:1px;">✓</span> Everything in Transparency</div>
-            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#E7E9EE;"><span style="color:#E8B23A;margin-top:1px;">✓</span> Real-time trade alerts (Discord &amp; Telegram)</div>
-            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#E7E9EE;"><span style="color:#E8B23A;margin-top:1px;">✓</span> Entry, exit &amp; position-size guidance</div>
-            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#E7E9EE;"><span style="color:#E8B23A;margin-top:1px;">✓</span> Private members community</div>
+            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#E7E9EE;"><span style="color:#E8B23A;margin-top:1px;">✓</span> Planned trade alerts (Discord &amp; Telegram)</div>
+            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#E7E9EE;"><span style="color:#E8B23A;margin-top:1px;">✓</span> Planned entry, exit &amp; position-size details</div>
+            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#E7E9EE;"><span style="color:#E8B23A;margin-top:1px;">✓</span> Proposed members community</div>
           </div>
-          <a class="wk-cta" href="#join" style="margin-top:26px;display:flex;justify-content:center;padding:12px;border-radius:11px;background:linear-gradient(180deg,#F3C95A,#E8B23A);color:#1a1205;font-weight:700;font-size:14px;text-decoration:none;">Join the waitlist</a>
+          <a class="wk-cta" href="#join" style="margin-top:26px;display:flex;justify-content:center;padding:12px;border-radius:11px;background:linear-gradient(180deg,#F3C95A,#E8B23A);color:#1a1205;font-weight:700;font-size:14px;text-decoration:none;">View launch status</a>
         </div>
         <!-- lifetime -->
         <div class="wk-price" style="border:1px solid #1b1e27;border-radius:20px;background:linear-gradient(180deg,#111319,#0b0c11);padding:30px 26px;display:flex;flex-direction:column;">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9aa0ad;margin-bottom:16px;">Lifetime</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#9aa0ad;margin-bottom:16px;">Lifetime · proposed</div>
           <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:6px;"><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:42px;color:#fff;">$497</span><span style="color:#6b7280;font-size:14px;">one-time</span></div>
-          <p style="font-size:13.5px;color:#9aa0ad;margin:0 0 22px;line-height:1.5;">Lock in every signal, forever. Founding member pricing.</p>
+          <p style="font-size:13.5px;color:#9aa0ad;margin:0 0 22px;line-height:1.5;">Proposed one-time access tier. Terms are not finalized.</p>
           <div style="display:flex;flex-direction:column;gap:12px;flex:1;">
             <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c7ccd6;"><span style="color:#34D399;margin-top:1px;">✓</span> Everything in Signals</div>
-            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c7ccd6;"><span style="color:#34D399;margin-top:1px;">✓</span> All current &amp; future strategies</div>
-            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c7ccd6;"><span style="color:#34D399;margin-top:1px;">✓</span> Never pay again</div>
-            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c7ccd6;"><span style="color:#34D399;margin-top:1px;">✓</span> Founding member status</div>
+            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c7ccd6;"><span style="color:#34D399;margin-top:1px;">✓</span> Proposed access across strategies</div>
+            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c7ccd6;"><span style="color:#34D399;margin-top:1px;">✓</span> Proposed one-time purchase</div>
+            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c7ccd6;"><span style="color:#34D399;margin-top:1px;">✓</span> Proposed founding member status</div>
           </div>
-          <a class="wk-ghost" href="#join" style="margin-top:26px;display:flex;justify-content:center;padding:12px;border-radius:11px;border:1px solid #2a2e38;color:#E7E9EE;font-weight:600;font-size:14px;text-decoration:none;">Join the waitlist</a>
+          <a class="wk-ghost" href="#join" style="margin-top:26px;display:flex;justify-content:center;padding:12px;border-radius:11px;border:1px solid #2a2e38;color:#E7E9EE;font-weight:600;font-size:14px;text-decoration:none;">View launch status</a>
         </div>
       </div>
     </section>
@@ -406,7 +363,7 @@
           </details>
           <details class="wk-faq" style="border:1px solid #1b1e27;border-radius:14px;background:linear-gradient(180deg,#111319,#0c0d12);padding:0 20px;">
             <summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:600;font-size:16px;color:#E7E9EE;">Can I receive live trade signals?<span class="wk-chev" style="color:#E8B23A;font-size:20px;transition:transform .2s;flex:none;">+</span></summary>
-            <p style="margin:0 0 18px;font-size:14.5px;line-height:1.65;color:#9aa0ad;">Soon. Live signals are launching as a paid tier — join the waitlist and you'll be first to know when they open, along with early-member pricing.</p>
+            <p style="margin:0 0 18px;font-size:14.5px;line-height:1.65;color:#9aa0ad;">Not yet. A paid signal service is planned, but subscriptions and sign-ups are not open. The public performance record is available now.</p>
           </details>
           <details class="wk-faq" style="border:1px solid #1b1e27;border-radius:14px;background:linear-gradient(180deg,#111319,#0c0d12);padding:0 20px;">
             <summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:600;font-size:16px;color:#E7E9EE;">Why "Wukong"?<span class="wk-chev" style="color:#E8B23A;font-size:20px;transition:transform .2s;flex:none;">+</span></summary>
@@ -416,29 +373,18 @@
       </div>
     </section>
 
-    <!-- ===================== JOIN / WAITLIST ===================== -->
-    <section id="join" style="max-width:1200px;margin:0 auto;padding:90px 28px;scroll-margin-top:66px;">
-      <div style="position:relative;border:1px solid #2a2510;border-radius:24px;background:radial-gradient(120% 140% at 50% 0%, rgba(232,178,58,.10), rgba(13,12,10,0) 60%), linear-gradient(180deg,#13120d,#0b0c11);padding:60px 40px;text-align:center;overflow:hidden;">
-        <div style="position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(232,178,58,.18),transparent 70%);"></div>
-        <div style="position:relative;width:56px;height:56px;margin:0 auto 24px;border:2px solid #E8B23A;border-radius:14px;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 30% 20%, rgba(232,178,58,.16), rgba(232,178,58,.02));overflow:hidden;">
-          <span style="font-family:'Noto Serif SC',serif;font-weight:700;font-size:34px;color:#F2C657;line-height:1;">悟</span>
-          <span style="position:absolute;top:0;left:0;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:wk-glint 6s ease-in-out 1.5s infinite;will-change:transform,opacity;"></span>
-        </div>
-        <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;color:#fff;">Be first through the gate</h2>
-        <p style="font-size:16.5px;line-height:1.6;color:#9aa0ad;max-width:500px;margin:0 auto 32px;">Live signals are coming. Join the waitlist for launch access, early-member pricing, and updates as we add new strategies.</p>
-        <div style="max-width:480px;margin:0 auto;">
-          <div id="wk-joined" style="display:none;align-items:center;justify-content:center;gap:12px;padding:18px 24px;border:1px solid #1f5e44;border-radius:14px;background:rgba(52,211,153,.08);"><span style="width:30px;height:30px;border-radius:50%;background:#34D399;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#0a0b0f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span style="text-align:left;"><span style="display:block;font-weight:700;color:#fff;font-size:15px;">You're on the list.</span><span style="display:block;font-size:13.5px;color:#9aa0ad;">We'll email you the moment the gate opens.</span></span></div><form id="wk-form" style="display:flex;gap:10px;flex-wrap:wrap;"><input id="wk-email" class="wk-input" type="email" placeholder="you@email.com" required style="flex:1;min-width:220px;padding:15px 18px;border-radius:12px;border:1px solid #2a2e38;background:#0c0d12;color:#fff;font-size:15px;font-family:'Manrope',sans-serif;transition:border-color .2s,background .2s;"><button class="wk-cta" type="submit" style="padding:15px 26px;border:none;border-radius:12px;background:linear-gradient(180deg,#F3C95A,#E8B23A);color:#1a1205;font-weight:700;font-size:15px;cursor:pointer;font-family:'Manrope',sans-serif;">Join waitlist</button></form>
-          <p style="font-size:12.5px;color:#5a606b;margin:16px 0 0;">No spam. Unsubscribe anytime. We'll never sell your address.</p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ===================== FOOTER ===================== -->
+    <!-- ===================== PLANNED SERVICE STATUS ===================== -->
+    <section id="join" class="launch-status"><div class="launch-card">
+      <span class="launch-kicker">SIGNAL SERVICE / PLANNED</span><h2>First, see the evidence.</h2>
+      <p>Live signals are in development. No sign-ups, payments or subscription purchases are being accepted from this page yet.</p>
+      <a class="hero-primary" href="#performance">Explore the public track record ↗</a>
+    </div></section>
+</main>
+</div>
+<!-- ===================== FOOTER ===================== -->
   <footer style="position:relative;z-index:1;border-top:1px solid #14161d;background:#08090c;">
     <div style="max-width:1200px;margin:0 auto;padding:48px 28px 28px;">
-      <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;">
+      <div class="footer-grid" style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;">
         <div>
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
             <span style="width:30px;height:30px;border:2px solid #E8B23A;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(232,178,58,.06);"><span style="font-family:'Noto Serif SC',serif;font-weight:700;font-size:18px;color:#F2C657;">悟</span></span>
@@ -459,8 +405,7 @@
         <div>
           <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5a606b;margin-bottom:16px;">Connect</div>
           <div style="display:flex;flex-direction:column;gap:11px;">
-            <a class="wk-navlink" href="#join">Join waitlist</a>
-            <a class="wk-navlink" href="https://github.com/allenaxie/wukong-algo" target="_blank">GitHub</a>
+            <a class="wk-navlink" href="#join">View signal plans</a>
             <span style="color:#7b818d;font-size:14px;">Discord — soon</span>
           </div>
         </div>
@@ -474,720 +419,7 @@
       </div>
     </div>
   </footer>
-
-</div>
-
-<script>
-/* Wukong Algo — renders the live design from data.json (built by build.js).
-   Data contract: { generated, portfolio:{stats,equity}, strategies:[{...,trades}] } */
-(function () {
-  "use strict";
-
-  var GREEN = "#34D399", RED = "#F87171";
-  var PERF_VIEWS = [], PERF_ACTIVE = 0; // performance-section view switcher
-  var TRADE_PAGE = 10, TRADE_PAGE_IDX = 0; // recent-trades table: rows per page + current page index
-  var CAL_Y = null, CAL_M = null; // calendar: selected year + month (null = the view's latest)
-
-  function abs(n) { return Math.abs(n); }
-  function money0(n) { return "$" + Math.round(abs(n)).toLocaleString("en-US"); }
-  function money2(n) { return "$" + abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-  function signMoney0(n) { return (n < 0 ? "-" : "+") + money0(n); }
-  function signMoney2(n) { return (n < 0 ? "-" : "+") + money2(n); }
-  function price(n) { return Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-  function pts(n) { return (n < 0 ? "-" : "+") + abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-
-  function pf(s) {
-    if (s.profitFactor === null || s.profitFactor === undefined) return s.grossProfit > 0 ? "∞" : "—";
-    return s.profitFactor.toFixed(2);
-  }
-  // The live record runs first fill -> NOW, so daysLive / monthsLive / profitPerMonth change every hour
-  // with no new fill. data.json is only republished when the data really changes, so re-derive them here
-  // at view time from firstFillAt (and clockEndAt, the fixed end of a paused book). Same formulas as
-  // computeStats in build.js: 30.44-day months, divisor floored at 1 month so month one reads as net P&L.
-  var MS_PER_DAY = 86400000, MS_PER_MONTH = 30.44 * MS_PER_DAY;
-  function round2(n) { return Math.round(n * 100) / 100; }
-  function liveClock(s) {
-    if (!s || !s.trades || typeof s.firstFillAt !== "number") return; // older data.json: keep build values
-    var end = typeof s.clockEndAt === "number" ? s.clockEndAt : Date.now();
-    var ms = Math.max(0, end - s.firstFillAt);
-    var months = ms / MS_PER_MONTH;
-    s.daysLive = Math.floor(ms / MS_PER_DAY);
-    s.monthsLive = round2(months);
-    s.profitPerMonth = round2(s.totalPnl / Math.max(1, months));
-  }
-  // Profit/month over the live record. The divisor is floored at 1 month,
-  // so inside month one this equals net P&L instead of extrapolating a rate.
-  function perMonth(s) {
-    if (!s.trades) return "—";
-    return signMoney0(s.profitPerMonth);
-  }
-  // Inside month one the floored divisor makes this equal net P&L, which the
-  // hero also headlines — the note says why the two numbers match.
-  function perMonthNote(s, short) {
-    if (!s.trades) return "";
-    if (s.monthsLive < 1) return "net so far · " + s.daysLive + (short ? "d live" : " days live");
-    return "since " + (s.firstDate || "");
-  }
-  function axisFmt(v) {
-    var a = abs(v);
-    if (a >= 1000) return "$" + (v / 1000).toFixed(a >= 10000 ? 0 : 1) + "k";
-    return "$" + Math.round(v);
-  }
-  function relTime(iso) {
-    var s = (Date.now() - new Date(iso).getTime()) / 1000;
-    if (s < 90) return "just now";
-    var m = Math.round(s / 60); if (m < 60) return m + " min ago";
-    var h = Math.round(m / 60); if (h < 24) return h + "h ago";
-    return Math.round(h / 24) + "d ago";
-  }
-
-  function set(id, text, color) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = text;
-    if (color) el.style.color = color;
-  }
-
-  // Build an SVG polyline path from equity cum values, mapped into a box.
-  function linePath(cums, x0, x1, yTop, yBottom) {
-    if (cums.length < 2) cums = cums.length ? [0, cums[0]] : [0, 0];
-    var vmin = Math.min.apply(null, [0].concat(cums));
-    var vmax = Math.max.apply(null, [0].concat(cums));
-    var span = (vmax - vmin) || 1;
-    var n = cums.length;
-    var X = function (i) { return x0 + (n === 1 ? 0 : i / (n - 1)) * (x1 - x0); };
-    var Y = function (v) { return yBottom - ((v - vmin) / span) * (yBottom - yTop); };
-    var d = cums.map(function (v, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); }).join(" ");
-    return { d: d, vmin: vmin, vmax: vmax, span: span, lastX: X(n - 1), lastY: Y(cums[n - 1]) };
-  }
-
-  function monthLabels(equity) {
-    var dated = equity.filter(function (p) { return p.date; });
-    var months = dated.map(function (p) { return String(p.date).split(" ")[1] || ""; });
-    var dedup = months.filter(function (m, i) { return i === 0 || m !== months[i - 1]; });
-    if (dedup.length > 6) {
-      var out = [];
-      for (var k = 0; k < 6; k++) out.push(dedup[Math.round(k * (dedup.length - 1) / 5)]);
-      dedup = out;
-    }
-    return dedup;
-  }
-
-  function tradeRow(t, symbol, strategy) {
-    var sideWord = t.side.charAt(0).toUpperCase() + t.side.slice(1).toLowerCase();
-    var sideColor = /^s/i.test(t.side) ? RED : GREEN; // Short red, Long green
-    var dt = String(t.date).split(" "); // "23 Jun 2026"
-    var when = (dt[1] || "") + " " + (dt[0] || "") + " · " + String(t.time || "").slice(0, 5);
-    var ptsColor = t.pnlPts < 0 ? RED : GREEN;
-    var pnlColor = t.pnl < 0 ? RED : GREEN;
-    return '' +
-      '<tr class="wk-trow" style="border-top:1px solid #15171e;">' +
-      '<td style="padding:13px 22px;color:#9aa0ad;">' + when + '</td>' +
-      '<td style="padding:13px 12px;color:#E7E9EE;">' + (strategy || "—") + '</td>' +
-      '<td style="padding:13px 12px;">' + symbol + '</td>' +
-      '<td style="padding:13px 12px;"><span style="color:' + sideColor + ';">' + sideWord + '</span></td>' +
-      '<td style="padding:13px 12px;text-align:right;">' + t.contracts + '</td>' +
-      '<td style="padding:13px 12px;text-align:right;">' + price(t.entry) + '</td>' +
-      '<td style="padding:13px 12px;text-align:right;">' + price(t.exit) + '</td>' +
-      '<td style="padding:13px 12px;text-align:right;color:' + ptsColor + ';">' + pts(t.pnlPts) + '</td>' +
-      '<td style="padding:13px 22px;text-align:right;color:' + pnlColor + ';font-weight:600;">' + signMoney2(t.pnl) + '</td>' +
-      '</tr>';
-  }
-
-  // ---- Strategy lineup (backtest cards + accordion) ----------------------
-  function statusBadge(status) {
-    var map = {
-      "live":         { t: "Live",         c: GREEN,     bg: "rgba(52,211,153,.12)" },
-      "forward-test": { t: "Forward test", c: "#E8B23A", bg: "rgba(232,178,58,.12)" },
-      "paused":       { t: "Paused · paper trading", c: "#8FB3E8", bg: "rgba(143,179,232,.12)" },
-      "backtest":     { t: "Backtest",     c: "#9aa0ad", bg: "rgba(154,160,173,.12)" }
-    };
-    var v = map[status] || map["backtest"];
-    var pulse = status === "live" ? "animation:wk-pulse 2.2s ease-in-out infinite;" : "";
-    return '<span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;background:' + v.bg + ';color:' + v.c + ';font-family:\'JetBrains Mono\',monospace;font-weight:600;font-size:11px;letter-spacing:.04em;">' +
-      '<span style="width:6px;height:6px;border-radius:50%;background:' + v.c + ';display:inline-block;' + pulse + '"></span>' + v.t + '</span>';
-  }
-
-  function miniStat(label, val) {
-    return '<div style="border:1px solid #1b1e27;border-radius:11px;padding:11px 10px;">' +
-      '<div style="font-size:10px;color:#6b7280;margin-bottom:5px;">' + label + '</div>' +
-      '<div style="font-family:\'JetBrains Mono\',monospace;font-weight:600;font-size:15px;color:#E7E9EE;">' + val + '</div></div>';
-  }
-
-  function lineupCard(st) {
-    var b = st.backtest || {};
-    var pm = b.profitPerMonth;
-    var rows = (b.detail || []).map(function (r) {
-      return '<div style="display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #15171e;font-size:12.5px;">' +
-        '<span style="color:#6b7280;">' + r.label + '</span>' +
-        '<span style="font-family:\'JetBrains Mono\',monospace;color:#c7ccd6;">' + r.value + '</span></div>';
-    }).join("");
-    if (b.period) {
-      rows += '<div style="display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #15171e;font-size:12.5px;">' +
-        '<span style="color:#6b7280;">Backtest period</span>' +
-        '<span style="font-family:\'JetBrains Mono\',monospace;color:#c7ccd6;">' + b.period + '</span></div>';
-    }
-
-    return '' +
-    '<div style="border:1px solid #1b1e27;border-radius:16px;background:linear-gradient(180deg,#111319,#0c0d12);padding:22px;display:flex;flex-direction:column;">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;">' +
-        statusBadge(st.status) +
-        '<span style="font-family:\'JetBrains Mono\',monospace;font-size:11.5px;color:#6b7280;">' + (st.type || '') + ' · ' + (st.tf || '') + '</span>' +
-      '</div>' +
-      '<div style="font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:21px;color:#fff;letter-spacing:-.01em;">' + (st.name || st.id) + '</div>' +
-      '<div style="font-size:12.5px;color:#6b7280;margin:3px 0 18px;">' + (st.style || '') + '</div>' +
-
-      '<div style="font-family:\'JetBrains Mono\',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6b7280;margin-bottom:6px;">Backtest · profit / month' + (b.period ? ' · ' + b.period : '') + '</div>' +
-      '<div style="display:flex;align-items:baseline;gap:7px;margin-bottom:16px;">' +
-        '<span style="font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:34px;line-height:1;color:#E8B23A;">' + (pm == null ? '—' : signMoney0(pm)) + '</span>' +
-        '<span style="font-size:12px;color:#6b7280;">/ mo · per contract</span>' +
-      '</div>' +
-
-      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;">' +
-        miniStat("Profit factor", b.profitFactor == null ? '—' : b.profitFactor.toFixed(2)) +
-        miniStat("Win rate", b.winRate == null ? '—' : b.winRate.toFixed(1) + '%') +
-        miniStat("Avg DD", b.avgDrawdown == null ? '—' : '-' + money0(b.avgDrawdown)) +
-      '</div>' +
-
-      '<button type="button" class="wk-acc-btn" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 14px;border:1px solid #23262f;border-radius:11px;background:rgba(255,255,255,.02);color:#c7ccd6;font-family:\'Manrope\',sans-serif;font-size:13px;font-weight:600;cursor:pointer;">' +
-        '<span>View full backtest</span>' +
-        '<svg class="wk-acc-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" style="transition:transform .2s;flex:none;"><path d="M6 9l6 6 6-6" stroke="#9aa0ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
-      '</button>' +
-      '<div class="wk-acc-body" style="display:none;margin-top:2px;">' + rows + '</div>' +
-    '</div>';
-  }
-
-  function renderLineup(d) {
-    var host = document.getElementById("wk-lineup");
-    if (!host || !d.lineup) return;
-    host.innerHTML = d.lineup.map(lineupCard).join("");
-    Array.prototype.forEach.call(host.querySelectorAll(".wk-acc-btn"), function (btn) {
-      btn.addEventListener("click", function () {
-        var body = btn.parentNode.querySelector(".wk-acc-body");
-        var chev = btn.querySelector(".wk-acc-chev");
-        var open = body.style.display !== "none";
-        body.style.display = open ? "none" : "block";
-        if (chev) chev.style.transform = open ? "" : "rotate(180deg)";
-      });
-    });
-  }
-
-  // Newest-first trade rows ({t, symbol}) across one or more strategies.
-  function tradeRowsFor(strategies) {
-    var flat = [];
-    strategies.forEach(function (st) {
-      (st.trades || []).forEach(function (t) {
-        flat.push({ t: t, symbol: st.type || "", strategy: st.name || "", key: new Date(t.date + " " + (t.time || "00:00:00")).getTime() });
-      });
-    });
-    return flat.sort(function (a, b) { return b.key - a.key; });
-  }
-
-  // ---- Daily P&L calendar -------------------------------------------------
-  // Aggregated from the view's own equity series, so the calendar and the curve
-  // above run over the same money population — every fill the account took. A
-  // day's trade count therefore matches the rows in the log below, which can
-  // exceed the "Total trades" tile by any NON-STRATEGY fill (build.js keeps
-  // those out of the signal-quality stats but in the P&L, on purpose).
-  var MONTH_ABBR = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var MONTH_FULL = ["January", "February", "March", "April", "May", "June",
-                    "July", "August", "September", "October", "November", "December"];
-  var MONTH_NUM = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
-                    Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
-  var MONO = "font-family:'JetBrains Mono',monospace;";
-  var SG = "font-family:'Space Grotesk',sans-serif;";
-
-  function pad2(n) { return (n < 10 ? "0" : "") + n; }
-  function dayKey(y, m, d) { return y + "-" + pad2(m + 1) + "-" + pad2(d); }
-
-  // "23 Jun 2026" -> { y, m, d }
-  function parseDay(str) {
-    var p = String(str || "").trim().split(/\s+/);
-    if (p.length < 3) return null;
-    var m = MONTH_NUM[p[1]];
-    if (m === undefined) return null;
-    return { y: +p[2], m: m, d: +p[0] };
-  }
-
-  function dailyFrom(view) {
-    var map = {}, max = 0;
-    (view.equity || []).forEach(function (p) {
-      if (!p.date) return;
-      var q = parseDay(p.date);
-      if (!q) return;
-      var k = dayKey(q.y, q.m, q.d);
-      var e = map[k] || (map[k] = { pnl: 0, n: 0 });
-      e.pnl += p.pnl; e.n++;
-    });
-    var keys = Object.keys(map).sort();
-    keys.forEach(function (k) { max = Math.max(max, abs(map[k].pnl)); });
-    return { map: map, keys: keys, max: max || 1 };
-  }
-
-  // Every month of a year from its first live month to its last — gaps
-  // included, since a month the strategy sat out is a fact worth showing.
-  function calMonths(daily, year) {
-    var seen = {};
-    daily.keys.forEach(function (k) {
-      if (+k.slice(0, 4) === year) seen[+k.slice(5, 7) - 1] = 1;
-    });
-    var mm = Object.keys(seen).map(Number);
-    if (!mm.length) return [];
-    var out = [], lo = Math.min.apply(null, mm), hi = Math.max.apply(null, mm);
-    for (var m = lo; m <= hi; m++) out.push(m);
-    return out;
-  }
-  function calYears(daily) {
-    var seen = {};
-    daily.keys.forEach(function (k) { seen[+k.slice(0, 4)] = 1; });
-    return Object.keys(seen).map(Number).sort(function (a, b) { return a - b; });
-  }
-
-  // Three chips at a time with the selected month in the middle, clamped at
-  // both ends — so the earliest month sits first and the latest sits third.
-  function monthWindow(list, active) {
-    if (list.length <= 3) return list;
-    var i = list.indexOf(active);
-    var start = Math.max(0, Math.min(i - 1, list.length - 3));
-    return list.slice(start, start + 3);
-  }
-
-  function monthStats(daily, y, m) {
-    var net = 0, days = 0, trades = 0, best = null, worst = null;
-    Object.keys(daily.map).forEach(function (k) {
-      if (+k.slice(0, 4) !== y || +k.slice(5, 7) - 1 !== m) return;
-      var e = daily.map[k];
-      net += e.pnl; days++; trades += e.n;
-      if (best === null || e.pnl > best) best = e.pnl;
-      if (worst === null || e.pnl < worst) worst = e.pnl;
-    });
-    return { net: net, days: days, trades: trades, best: best, worst: worst };
-  }
-
-  // Tint depth ranks a day against the deepest day in the whole record, so
-  // months stay comparable to each other.
-  function calTint(pnl, max) {
-    var a = 0.05 + 0.13 * Math.min(1, abs(pnl) / max);
-    return (pnl >= 0 ? "rgba(52,211,153," : "rgba(248,113,113,") + a.toFixed(3) + ")";
-  }
-  function calEdge(pnl) { return pnl >= 0 ? "rgba(52,211,153,.24)" : "rgba(248,113,113,.24)"; }
-
-  function calArrow(glyph, year, on) {
-    var base = "width:26px;height:28px;border:none;background:none;" + MONO + "font-size:14px;line-height:1;";
-    if (!on) return '<button type="button" disabled style="' + base + 'color:#2f343d;cursor:default;">' + glyph + '</button>';
-    return '<button type="button" data-cal-y="' + year + '" style="' + base + 'color:#c7ccd6;cursor:pointer;">' + glyph + '</button>';
-  }
-
-  function calHead(daily, y, m) {
-    var years = calYears(daily);
-    var st = monthStats(daily, y, m);
-    var lab = MONO + "font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6b7280;margin-bottom:5px;";
-
-    var stepper = '<div style="display:flex;align-items:center;border:1px solid #1d2029;border-radius:10px;overflow:hidden;">' +
-      calArrow("‹", y - 1, years.indexOf(y - 1) >= 0) +
-      '<span style="' + SG + 'font-weight:700;font-size:13.5px;color:#E7E9EE;padding:0 4px;min-width:40px;text-align:center;">' + y + '</span>' +
-      calArrow("›", y + 1, years.indexOf(y + 1) >= 0) + '</div>';
-
-    var chips = '<div style="display:flex;align-items:center;gap:8px;">' +
-      monthWindow(calMonths(daily, y), m).map(function (mm) {
-        var ms = monthStats(daily, y, mm);
-        var on = mm === m;
-        var col = ms.days ? (ms.net < 0 ? RED : GREEN) : "#3a3f49";
-        return '<button type="button" data-cal-m="' + mm + '" style="display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:7px 12px;border-radius:10px;cursor:pointer;border:1px solid ' + (on ? "#E8B23A" : "#1d2029") + ';background:' + (on ? "rgba(232,178,58,.08)" : "none") + ';">' +
-          '<span style="' + MONO + 'font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:' + (on ? "#E8B23A" : "#6b7280") + ';">' + MONTH_ABBR[mm] + '</span>' +
-          '<span style="' + SG + 'font-weight:700;font-size:13px;color:' + col + ';">' + (ms.days ? signMoney0(ms.net) : "—") + '</span>' +
-        '</button>';
-      }).join("") + '</div>';
-
-    return '<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px;">' +
-      '<div style="display:flex;align-items:center;gap:14px;">' + stepper + chips +
-        '<div style="width:1px;height:34px;background:#1b1e27;"></div>' +
-        '<div><div style="' + SG + 'font-weight:700;font-size:19px;letter-spacing:-.01em;color:#fff;line-height:1.1;">' + MONTH_FULL[m] + " " + y + '</div>' +
-        '<div style="' + MONO + 'font-size:10.5px;color:#5a606b;margin-top:4px;">' + st.days + " trading day" + (st.days === 1 ? "" : "s") + " · " + st.trades + " trade" + (st.trades === 1 ? "" : "s") + '</div></div>' +
-      '</div>' +
-      '<div style="display:flex;align-items:flex-end;gap:26px;">' +
-        '<div style="text-align:right;"><div style="' + lab + '">Best / worst day</div>' +
-        '<div style="' + SG + 'font-weight:700;font-size:16px;color:#E7E9EE;">' +
-          '<span style="color:' + GREEN + ';">' + (st.days ? signMoney0(st.best) : "—") + '</span> <span style="color:#3a3f49;">/</span> ' +
-          '<span style="color:' + RED + ';">' + (st.days ? signMoney0(st.worst) : "—") + '</span></div></div>' +
-        '<div style="text-align:right;padding-left:26px;border-left:1px solid #1b1e27;"><div style="' + lab + '">' + MONTH_ABBR[m] + ' net</div>' +
-        '<div style="' + SG + 'font-weight:700;font-size:26px;line-height:1;color:' + (st.net < 0 ? RED : GREEN) + ';">' + signMoney0(st.net) + '</div></div>' +
-      '</div></div>';
-  }
-
-  function calCell(y, m, d, daily, todayKey) {
-    var k = dayKey(y, m, d);
-    var e = daily.map[k];
-    var box = "height:84px;border-radius:11px;padding:8px 10px;box-sizing:border-box;";
-    var num = '<span style="' + MONO + 'font-size:10.5px;color:';
-
-    if (e) {
-      return '<div data-cal-day="' + k + '" style="' + box + 'border:1px solid ' + calEdge(e.pnl) + ';background:' + calTint(e.pnl, daily.max) + ';display:flex;flex-direction:column;">' +
-        num + '#8b919d;">' + d + '</span>' +
-        '<span style="margin-top:auto;' + SG + 'font-weight:700;font-size:15.5px;line-height:1;color:' + (e.pnl < 0 ? RED : GREEN) + ';">' + signMoney0(e.pnl) + '</span>' +
-        '<span style="' + MONO + 'font-size:9.5px;color:#6b7280;margin-top:5px;">' + e.n + " trade" + (e.n === 1 ? "" : "s") + '</span></div>';
-    }
-    var wd = new Date(Date.UTC(y, m, d)).getUTCDay();
-    if (wd === 0 || wd === 6) {
-      return '<div style="' + box + 'border:1px solid #101218;background:rgba(255,255,255,.008);">' + num + '#2c313a;">' + d + '</span></div>';
-    }
-    // A session that has not happened yet says nothing at all.
-    if (k > todayKey) {
-      return '<div style="' + box + 'border:1px dashed #15171e;">' + num + '#3f444e;">' + d + '</span></div>';
-    }
-    return '<div style="' + box + 'border:1px solid #15171e;background:rgba(255,255,255,.012);display:flex;flex-direction:column;">' +
-      num + '#3f444e;">' + d + '</span>' +
-      '<span style="margin-top:auto;' + MONO + 'font-size:10px;color:#33383f;">no trade</span></div>';
-  }
-
-  function calGrid(daily, y, m) {
-    var now = new Date();
-    var todayKey = dayKey(now.getFullYear(), now.getMonth(), now.getDate());
-    var cols = "grid-template-columns:repeat(7,minmax(0,1fr)) 108px;";
-
-    var head = '<div style="display:grid;' + cols + 'gap:7px;margin-bottom:7px;">' +
-      ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(function (l, i) {
-        return '<div style="' + MONO + 'font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:' + (i > 4 ? "#2c313a" : "#5a606b") + ';padding-left:2px;">' + l + '</div>';
-      }).join("") + '<div></div></div>';
-
-    var total = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-    var lead = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7; // 0 = Monday
-    var slots = [], i, d;
-    for (i = 0; i < lead; i++) slots.push(0);
-    for (d = 1; d <= total; d++) slots.push(d);
-    while (slots.length % 7) slots.push(0);
-
-    var rows = "";
-    for (var w = 0; w < slots.length; w += 7) {
-      var week = slots.slice(w, w + 7);
-      var wnet = 0, wdays = 0;
-      week.forEach(function (dd) {
-        var e = dd && daily.map[dayKey(y, m, dd)];
-        if (e) { wnet += e.pnl; wdays++; }
-      });
-      rows += '<div style="display:grid;' + cols + 'gap:7px;">' +
-        week.map(function (dd) {
-          return dd ? calCell(y, m, dd, daily, todayKey)
-                    : '<div style="height:84px;border-radius:11px;border:1px solid transparent;"></div>';
-        }).join("") +
-        '<div style="height:84px;border-radius:11px;border:1px solid #16181f;background:rgba(255,255,255,.014);padding:10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;">' +
-          '<div style="' + MONO + 'font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#5a606b;margin-bottom:6px;">Week</div>' +
-          '<div style="' + SG + 'font-weight:700;font-size:15px;color:' + (wdays ? (wnet < 0 ? RED : GREEN) : "#3a3f49") + ';">' + (wdays ? signMoney0(wnet) : "—") + '</div>' +
-        '</div></div>';
-    }
-    return head + '<div style="display:flex;flex-direction:column;gap:7px;">' + rows + '</div>';
-  }
-
-  // Hover breakout. On the portfolio view a single day can aggregate several
-  // books at once, and this is where that stops being a mystery.
-  function calTip(view, key) {
-    var rows = (view.tradeRows || []).filter(function (r) {
-      var q = parseDay(r.t.date);
-      return q && dayKey(q.y, q.m, q.d) === key;
-    }).reverse(); // tradeRows are newest-first; a day reads chronologically
-    if (!rows.length) return "";
-    var net = rows.reduce(function (s, r) { return s + r.t.pnl; }, 0);
-    var when = new Date(Date.UTC(+key.slice(0, 4), +key.slice(5, 7) - 1, +key.slice(8, 10)));
-    var label = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][when.getUTCDay()] + " " +
-                when.getUTCDate() + " " + MONTH_ABBR[when.getUTCMonth()];
-    return '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;">' +
-        '<span style="' + SG + 'font-weight:700;font-size:14px;color:#fff;">' + label + '</span>' +
-        '<span style="' + SG + 'font-weight:700;font-size:15px;color:' + (net < 0 ? RED : GREEN) + ';">' + signMoney0(net) + '</span></div>' +
-      '<div style="display:flex;flex-direction:column;gap:7px;' + MONO + 'font-size:11px;">' +
-      rows.map(function (r) {
-        var side = r.t.side.charAt(0).toUpperCase() + r.t.side.slice(1).toLowerCase();
-        return '<div style="display:flex;justify-content:space-between;gap:12px;">' +
-          '<span style="color:#8b919d;">' + r.strategy + " · " + side + '</span>' +
-          '<span style="color:' + (r.t.pnl < 0 ? RED : GREEN) + ';">' + signMoney2(r.t.pnl) + '</span></div>';
-      }).join("") + '</div>';
-  }
-
-  function renderCalendar(view) {
-    var wrap = document.getElementById("wk-cal-wrap");
-    var headEl = document.getElementById("wk-cal-head");
-    var gridEl = document.getElementById("wk-cal-grid");
-    var tipEl = document.getElementById("wk-cal-tip");
-    if (!wrap || !headEl || !gridEl) return;
-
-    var daily = dailyFrom(view);
-    if (!daily.keys.length) { wrap.style.display = "none"; return; }
-    wrap.style.display = "block";
-
-    // Keep the month the visitor picked when the new view also has it; fall
-    // back to that view's most recent month otherwise.
-    var last = daily.keys[daily.keys.length - 1];
-    var years = calYears(daily);
-    if (CAL_Y === null || years.indexOf(CAL_Y) < 0) CAL_Y = +last.slice(0, 4);
-    var months = calMonths(daily, CAL_Y);
-    if (CAL_M === null || months.indexOf(CAL_M) < 0) {
-      CAL_M = (CAL_Y === +last.slice(0, 4)) ? +last.slice(5, 7) - 1 : months[months.length - 1];
-    }
-
-    headEl.innerHTML = calHead(daily, CAL_Y, CAL_M);
-    gridEl.innerHTML = calGrid(daily, CAL_Y, CAL_M);
-    if (tipEl) tipEl.style.display = "none";
-
-    Array.prototype.forEach.call(headEl.querySelectorAll("button[data-cal-m]"), function (b) {
-      b.onclick = function () {
-        var m = +b.getAttribute("data-cal-m");
-        if (m === CAL_M) return;
-        CAL_M = m;
-        renderCalendar(view);
-      };
-    });
-    Array.prototype.forEach.call(headEl.querySelectorAll("button[data-cal-y]"), function (b) {
-      b.onclick = function () {
-        CAL_Y = +b.getAttribute("data-cal-y");
-        CAL_M = null; // the year we land on picks its own most recent month
-        renderCalendar(view);
-      };
-    });
-
-    if (!tipEl) return;
-    Array.prototype.forEach.call(gridEl.querySelectorAll("div[data-cal-day]"), function (c) {
-      c.onmouseenter = function () {
-        var html = calTip(view, c.getAttribute("data-cal-day"));
-        if (!html) return;
-        tipEl.innerHTML = html;
-        tipEl.style.display = "block";
-        var cr = c.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
-        var left = cr.right - wr.left + 8;
-        if (left + tipEl.offsetWidth > wr.width - 4) left = cr.left - wr.left - tipEl.offsetWidth - 8;
-        tipEl.style.left = Math.max(4, left) + "px";
-        tipEl.style.top = Math.max(4, Math.min(cr.top - wr.top - 4, wr.height - tipEl.offsetHeight - 4)) + "px";
-      };
-      c.onmouseleave = function () { tipEl.style.display = "none"; };
-    });
-  }
-
-  // Render the Performance section (stat cards, equity curve, side stats,
-  // recent-trades log) for a single view: { name, stats, equity, tradeRows }.
-  function renderPerf(view) {
-    var s = view.stats;
-    var eq = view.equity || [];
-    var pnlColor = s.totalPnl < 0 ? RED : GREEN;
-
-    set("s-netpnl", signMoney0(s.totalPnl), pnlColor);
-    set("s-winrate", s.winRate + "%");
-    set("s-pf", pf(s));
-    set("s-trades", String(s.trades));
-
-    set("ss-maxdd", "-" + money0(s.maxDrawdown));
-    set("ss-permonth", perMonth(s), s.profitPerMonth < 0 ? RED : "#E7E9EE");
-    set("ss-permonth-note", perMonthNote(s));
-    set("ss-avg", signMoney2(s.avgTrade));
-    set("ss-best", signMoney2(s.bestTrade));
-
-    set("eq-range", (s.firstDate || "") + " — " + (s.lastDate || ""));
-    set("strat-name", view.name);
-
-    // Equity curve (line + fill), viewBox 0 0 1000 300, plot y 14..290
-    var cums = eq.map(function (p) { return p.cum; });
-    var lp = linePath(cums, 0, 1000, 14, 290);
-    var eqLine = document.getElementById("eq-line");
-    var eqArea = document.getElementById("eq-area");
-    if (eqLine) eqLine.setAttribute("d", lp.d);
-    if (eqArea) eqArea.setAttribute("d", lp.d + " L1000.0 300 L0.0 300 Z");
-    set("eq-y0", axisFmt(lp.vmax));
-    set("eq-y1", axisFmt(lp.vmin + (2 / 3) * lp.span));
-    set("eq-y2", axisFmt(lp.vmin + (1 / 3) * lp.span));
-    set("eq-y3", axisFmt(lp.vmin));
-    var months = monthLabels(eq);
-    var mEl = document.getElementById("eq-months");
-    if (mEl) mEl.innerHTML = months.map(function (m) { return "<span>" + m + "</span>"; }).join("");
-
-    renderCalendar(view);
-
-    // Recent trades for this view, newest first, paged TRADE_PAGE rows per page.
-    var rows = view.tradeRows || [];
-    var pageCount = Math.max(1, Math.ceil(rows.length / TRADE_PAGE));
-    if (TRADE_PAGE_IDX >= pageCount) TRADE_PAGE_IDX = pageCount - 1;
-    if (TRADE_PAGE_IDX < 0) TRADE_PAGE_IDX = 0;
-    var start = TRADE_PAGE_IDX * TRADE_PAGE;
-    var shown = rows.slice(start, start + TRADE_PAGE);
-    var tbody = document.getElementById("wk-trades");
-    if (tbody) tbody.innerHTML = shown.map(function (r) { return tradeRow(r.t, r.symbol, r.strategy); }).join("");
-
-    if (pageCount > 1) {
-      set("trade-count", "Showing " + (start + 1) + "–" + (start + shown.length) + " of " + rows.length + " logged trades");
-    } else {
-      set("trade-count", "Showing " + shown.length + " of " + s.trades + " logged trade" + (s.trades === 1 ? "" : "s"));
-    }
-    renderPager(pageCount);
-  }
-
-  // ---- Recent-trades pagination -----------------------------------------
-  function pagerBtn(label, page, disabled, active) {
-    var base = "font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:8px;padding:6px 11px;min-width:34px;text-align:center;";
-    if (disabled) return '<button type="button" disabled style="' + base + 'color:#3a3f49;background:none;border:1px solid #1b1e27;cursor:default;">' + label + '</button>';
-    if (active) return '<button type="button" data-pg="' + page + '" aria-current="page" style="' + base + 'color:#0c0d12;background:#E8B23A;border:1px solid #E8B23A;font-weight:600;cursor:pointer;">' + label + '</button>';
-    return '<button type="button" data-pg="' + page + '" style="' + base + 'color:#c7ccd6;background:none;border:1px solid #2a2e39;cursor:pointer;">' + label + '</button>';
-  }
-
-  // Compact page window: first, last, current ±1, with … for gaps.
-  function pageWindow(cur, total) {
-    if (total <= 7) { var a = []; for (var i = 0; i < total; i++) a.push(i); return a; }
-    var keep = {}; keep[0] = keep[total - 1] = keep[cur] = 1;
-    if (cur - 1 > 0) keep[cur - 1] = 1;
-    if (cur + 1 < total - 1) keep[cur + 1] = 1;
-    var keys = Object.keys(keep).map(Number).sort(function (x, y) { return x - y; });
-    var out = [], prev = -1;
-    keys.forEach(function (k) { if (k - prev > 1) out.push("…"); out.push(k); prev = k; });
-    return out;
-  }
-
-  function renderPager(pageCount) {
-    var pager = document.getElementById("trade-pager");
-    if (!pager) return;
-    if (pageCount <= 1) { pager.style.display = "none"; pager.innerHTML = ""; return; }
-    pager.style.display = "flex";
-    var cur = TRADE_PAGE_IDX;
-    var html = pagerBtn("‹ Prev", cur - 1, cur === 0, false);
-    pageWindow(cur, pageCount).forEach(function (it) {
-      html += it === "…"
-        ? '<span style="color:#5a606b;padding:0 2px;">…</span>'
-        : pagerBtn(String(it + 1), it, false, it === cur);
-    });
-    html += pagerBtn("Next ›", cur + 1, cur === pageCount - 1, false);
-    pager.innerHTML = html;
-    Array.prototype.forEach.call(pager.querySelectorAll("button[data-pg]"), function (b) {
-      b.onclick = function () {
-        var p = +b.getAttribute("data-pg");
-        if (p === TRADE_PAGE_IDX) return;
-        TRADE_PAGE_IDX = p;
-        renderPerf(PERF_VIEWS[PERF_ACTIVE]);
-      };
-    });
-  }
-
-  // One compact card in the "By strategy" comparison strip.
-  function bystratCard(view, idx, active) {
-    var s = view.stats;
-    var pnlColor = s.totalPnl < 0 ? RED : GREEN;
-    var cums = (view.equity || []).map(function (p) { return p.cum; });
-    var sp = linePath(cums, 1, 119, 4, 30);
-    var border = active ? "#E8B23A" : "#1b1e27";
-    var bg = active ? "linear-gradient(180deg,#16140d,#0c0d12)" : "linear-gradient(180deg,#111319,#0c0d12)";
-    // The "All strategies" card spans several symbols, so it carries a count
-    // where the per-strategy cards carry their instrument.
-    var tag = view.isPortfolio
-      ? '<span style="font-family:\'JetBrains Mono\',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#6b7280;">' + view.count + ' live</span>'
-      : '<span style="font-family:\'JetBrains Mono\',monospace;font-size:10px;color:#6b7280;">' + (view.type || '') + '</span>';
-    return '<button type="button" class="wk-bystrat-card" data-idx="' + idx + '" style="text-align:left;border:1px solid ' + border + ';border-radius:14px;background:' + bg + ';padding:15px 16px;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-width:0;transition:border-color .15s;">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
-        '<span style="font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:14.5px;color:' + (active ? '#fff' : '#E7E9EE') + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + view.name + '</span>' + tag +
-      '</div>' +
-      '<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;">' +
-        '<div><div style="font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:20px;line-height:1;color:' + pnlColor + ';">' + signMoney0(s.totalPnl) + '</div>' +
-        '<div style="font-size:11px;color:#6b7280;margin-top:5px;">' + s.winRate + '% · ' + s.trades + ' trade' + (s.trades === 1 ? '' : 's') + '</div></div>' +
-        '<svg width="120" height="34" viewBox="0 0 120 34" preserveAspectRatio="none" style="flex:none;opacity:.9;"><path d="' + sp.d + '" fill="none" stroke="' + pnlColor + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
-      '</div>' +
-    '</button>';
-  }
-
-  // Render the comparison strip and wire click-to-filter. Hidden for a single
-  // live strategy (the "All strategies" view would just duplicate it).
-  function renderBystrat() {
-    var wrap = document.getElementById("wk-bystrat-wrap");
-    var host = document.getElementById("wk-bystrat");
-    if (!wrap || !host) return;
-    if (PERF_VIEWS.length <= 2) { wrap.style.display = "none"; return; }
-    wrap.style.display = "block";
-    host.innerHTML = PERF_VIEWS.map(function (v, i) { return bystratCard(v, i, i === PERF_ACTIVE); }).join("");
-    Array.prototype.forEach.call(host.querySelectorAll(".wk-bystrat-card"), function (btn) {
-      btn.addEventListener("click", function () {
-        var idx = +btn.getAttribute("data-idx");
-        if (idx === PERF_ACTIVE) return;
-        PERF_ACTIVE = idx;
-        TRADE_PAGE_IDX = 0; // new strategy view starts on page 1
-        renderPerf(PERF_VIEWS[idx]);
-        renderBystrat();
-      });
-    });
-  }
-
-  function render(d) {
-    liveClock(d.portfolio.stats);
-    d.strategies.forEach(function (st) { liveClock(st.stats); });
-    var s = d.portfolio.stats;
-    var eq = d.portfolio.equity || [];
-    var pnlColor = s.totalPnl < 0 ? RED : GREEN;
-
-    // Hero card (always the portfolio aggregate)
-    set("h-netpnl", signMoney0(s.totalPnl), pnlColor);
-    set("h-winbadge", (s.totalPnl < 0 ? "▼ " : "▲ ") + s.winRate + "% win");
-    set("h-trades", s.trades + " trade" + (s.trades === 1 ? "" : "s"));
-    set("h-pf", pf(s));
-    set("h-maxdd", "-" + money0(s.maxDrawdown));
-    set("h-permonth", perMonth(s), s.profitPerMonth < 0 ? RED : "#fff");
-    set("h-permonth-note", perMonthNote(s, true));
-    // generated = when the data last changed (a new fill or a backtest update), not every hourly check.
-    set("last-sync", "Updated " + relTime(d.generated));
-
-    // Hero sparkline, viewBox 0 0 320 84, plot y 8..70
-    var cums = eq.map(function (p) { return p.cum; });
-    var sp = linePath(cums, 0, 320, 8, 70);
-    var spLine = document.getElementById("spark-line");
-    var spArea = document.getElementById("spark-area");
-    var spDot = document.getElementById("spark-dot");
-    if (spLine) spLine.setAttribute("d", sp.d);
-    if (spArea) spArea.setAttribute("d", sp.d + " L320.0 84 L0.0 84 Z");
-    if (spDot) { spDot.setAttribute("cx", sp.lastX.toFixed(1)); spDot.setAttribute("cy", sp.lastY.toFixed(1)); }
-
-    // Build performance views: [All strategies, ...each live strategy].
-    var portfolioView = {
-      name: d.strategies.length === 1 ? (d.strategies[0].name || d.strategies[0].id) : "All strategies",
-      isPortfolio: true,
-      count: d.strategies.length,
-      stats: d.portfolio.stats,
-      equity: d.portfolio.equity,
-      tradeRows: tradeRowsFor(d.strategies),
-    };
-    var stratViews = d.strategies.map(function (st) {
-      return {
-        name: (st.name || st.id) + (st.status === "paused" ? " · paused" : ""), type: st.type,
-        stats: st.stats, equity: st.equity,
-        tradeRows: tradeRowsFor([st]),
-      };
-    });
-    PERF_VIEWS = [portfolioView].concat(stratViews);
-    PERF_ACTIVE = 0;
-    renderPerf(PERF_VIEWS[0]);
-    renderBystrat();
-
-    renderLineup(d);
-  }
-
-  // Waitlist form (cosmetic — no backend, matches the original design behavior)
-  function wireWaitlist() {
-    var form = document.getElementById("wk-form");
-    var done = document.getElementById("wk-joined");
-    if (!form || !done) return;
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var email = document.getElementById("wk-email");
-      if (email && email.value.trim()) {
-        form.style.display = "none";
-        done.style.display = "flex";
-      }
-    });
-  }
-
-  function boot() {
-    wireWaitlist();
-    fetch("data.json?_=" + Date.now())
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(render)
-      .catch(function (err) {
-        console.error("[wukong] failed to load data.json:", err);
-        set("last-sync", "data unavailable");
-      });
-  }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
-})();
-
-</script>
+<script src="assets/performance.js"></script>
+<script src="assets/observatory.js"></script>
 </body>
 </html>
